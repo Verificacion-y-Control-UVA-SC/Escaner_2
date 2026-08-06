@@ -1,0 +1,39 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--
+        Tema claro V&C: fondo blanco, acento #ECD925 (dorado corporativo), texto negro.
+        Reemplaza el tema oscuro de la app CustomTkinter original — pedido explícito del
+        usuario, no una traducción del original.
+
+        Se sobreescribe SystemAccentColor y sus variantes Light/Dark para que los
+        controles nativos de WinUI (botones de acento, ToggleSwitch, indicador de
+        selección de NavigationView, etc.) usen el dorado automáticamente sin re-plantillar
+        cada control a mano.
+    -->
+
+    <Color x:Key="SystemAccentColor">#ECD925</Color>
+    <Color x:Key="SystemAccentColorLight1">#EFE05A</Color>
+    <Color x:Key="SystemAccentColorLight2">#F2E787</Color>
+    <Color x:Key="SystemAccentColorLight3">#F5EEB0</Color>
+    <Color x:Key="SystemAccentColorDark1">#C9B920</Color>
+    <Color x:Key="SystemAccentColorDark2">#A6981A</Color>
+    <Color x:Key="SystemAccentColorDark3">#837814</Color>
+
+    <!-- El dorado es claro: el texto sobre superficies de acento debe ser negro, no blanco, por contraste. -->
+    <SolidColorBrush x:Key="TextOnAccentFillColorPrimaryBrush" Color="#000000" />
+    <SolidColorBrush x:Key="TextOnAccentFillColorSecondaryBrush" Color="#000000" />
+    <SolidColorBrush x:Key="TextOnAccentFillColorDisabledBrush" Color="#666666" />
+    <SolidColorBrush x:Key="TextOnAccentFillColorSelectedTextBrush" Color="#000000" />
+    <SolidColorBrush x:Key="AccentButtonForeground" Color="#000000" />
+
+    <!-- Brushes propios para uso explícito en las páginas. -->
+    <SolidColorBrush x:Key="PrimaryGoldBrush" Color="#ECD925" />
+    <SolidColorBrush x:Key="PrimaryTextBrush" Color="#000000" />
+    <SolidColorBrush x:Key="SecondaryTextBrush" Color="#5A5A5A" />
+    <SolidColorBrush x:Key="PageBackgroundBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="CardBackgroundBrush" Color="#F7F7F7" />
+    <SolidColorBrush x:Key="BorderSubtleBrush" Color="#E0E0E0" />
+
+</ResourceDictionary>

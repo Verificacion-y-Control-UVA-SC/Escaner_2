@@ -1,0 +1,31 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+## WinUI 3 / MSIX packaging
+AppPackages/
+BundleArtifacts/
+*.appx
+*.appxbundle
+*.appxupload
+*.msix
+
+## Rider / VS Code
+.idea/
+.vscode/
+
+## Test results
+TestResults/
+*.trx
+
+## Secrets - nunca versionar credenciales de Google ni datos de usuarios
+**/credentials.json
+**/appsettings.local.json
+**/*.secrets.json
+
+## Archivos de prueba para probar la app manualmente (copia local, no la fuente de verdad -
+## esa vive en tests/EscanerVC.Core.Tests/Fixtures)
+/Archivos de prueba/

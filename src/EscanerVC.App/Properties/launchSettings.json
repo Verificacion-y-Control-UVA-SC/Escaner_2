@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "EscanerVC.App (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "EscanerVC.App (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

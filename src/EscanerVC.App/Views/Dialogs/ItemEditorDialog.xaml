@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentDialog
+    x:Class="EscanerVC_App.Views.Dialogs.ItemEditorDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Title="Editor de Items"
+    PrimaryButtonText="Guardar Cambios"
+    CloseButtonText="Cancelar"
+    DefaultButton="Primary"
+    PrimaryButtonClick="ContentDialog_PrimaryButtonClick">
+
+    <Grid Width="620" MaxHeight="520">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Modifica el Tipo de Proceso y/o Criterio de los items del último escaneo."
+                   TextWrapping="Wrap" Margin="0,0,0,10" />
+
+        <Grid Grid.Row="1" Margin="0,0,0,6">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="110" />
+                <ColumnDefinition Width="160" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Text="Item" FontWeight="SemiBold" Foreground="Gray" />
+            <TextBlock Grid.Column="1" Text="Tipo de Proceso" FontWeight="SemiBold" Foreground="Gray" />
+            <TextBlock Grid.Column="2" Text="Criterio" FontWeight="SemiBold" Foreground="Gray" />
+        </Grid>
+
+        <ScrollViewer Grid.Row="2">
+            <StackPanel x:Name="ItemsPanel" Spacing="6" />
+        </ScrollViewer>
+    </Grid>
+</ContentDialog>

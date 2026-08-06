@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentDialog
+    x:Class="EscanerVC_App.Views.Dialogs.CaptureItemsDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Title="Captura de Datos Faltantes"
+    PrimaryButtonText="Guardar Datos"
+    CloseButtonText="Cancelar"
+    DefaultButton="Primary">
+
+    <Grid Width="560" MaxHeight="520">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="10" Margin="0,0,0,10">
+            <Button x:Name="AnteriorButton" Content="◀ Anterior" Click="Anterior_Click" />
+            <TextBlock x:Name="NavegacionTextBlock" VerticalAlignment="Center" FontWeight="SemiBold" />
+            <Button x:Name="SiguienteButton" Content="Siguiente ▶" Click="Siguiente_Click" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Margin="0,0,0,10">
+            <TextBlock x:Name="ItemTitleTextBlock" FontSize="16" FontWeight="Bold" Foreground="{StaticResource PrimaryGoldBrush}" />
+            <TextBlock x:Name="InfoTextBlock" FontSize="12" Foreground="Gray" TextWrapping="Wrap" Margin="0,4,0,0" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="2">
+            <StackPanel x:Name="CamposPanel" Spacing="2" />
+        </ScrollViewer>
+    </Grid>
+</ContentDialog>
