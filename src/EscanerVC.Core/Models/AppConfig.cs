@@ -55,6 +55,9 @@ public sealed class AppConfig
     [JsonPropertyName("nombre_tecnico")]
     public string? NombreTecnico { get; set; }
 
+    [JsonPropertyName("tema_oscuro")]
+    public bool TemaOscuro { get; set; } = false;
+
     /// <summary>Claves de config.json no modeladas explícitamente; se conservan tal cual al guardar.</summary>
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? ExtensionData { get; set; }

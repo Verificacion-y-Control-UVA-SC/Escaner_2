@@ -1,6 +1,7 @@
 using EscanerVC.Core.Services;
 using EscanerVC.Core.Services.Auth;
 using EscanerVC.Core.Services.Reporting;
+using EscanerVC_App.Services;
 using EscanerVC_App.ViewModels;
 using EscanerVC_App.Views;
 using Microsoft.Extensions.DependencyInjection;
@@ -56,6 +57,7 @@ public partial class App : Application
         services.AddSingleton<MissingItemCaptureService>();
         services.AddSingleton<ReporteEditingService>();
         services.AddSingleton(CrearAuthenticationService);
+        services.AddSingleton<ThemeService>();
 
         services.AddTransient<LoginViewModel>();
         services.AddTransient<EscanerViewModel>();

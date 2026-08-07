@@ -13,7 +13,15 @@
     DefaultButton="Primary"
     PrimaryButtonClick="ContentDialog_PrimaryButtonClick">
 
-    <Grid Width="560" MaxHeight="520">
+    <ContentDialog.Resources>
+        <!-- WinUI3 caps ContentDialog content at ~548px by default (Fluent's ContentDialogMaxWidth)
+             regardless of the width requested below the surface — the original app's equivalent
+             window was 900px wide with wraplength=700. Override the cap so the dialog can actually
+             be that wide instead of silently clipping content that assumes more room. -->
+        <x:Double x:Key="ContentDialogMaxWidth">820</x:Double>
+    </ContentDialog.Resources>
+
+    <Grid Width="800" MaxHeight="560">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
@@ -32,16 +40,21 @@
         <TextBlock Grid.Row="2" x:Name="AdvertenciaTextBlock" Foreground="#C0392B" Text="Selecciona al menos un item."
                    Visibility="Collapsed" Margin="0,0,0,8" />
 
-        <ListView Grid.Row="3" ItemsSource="{x:Bind Items}">
+        <ListView Grid.Row="3" ItemsSource="{x:Bind Items}" HorizontalContentAlignment="Stretch"
+                  ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.HorizontalScrollMode="Disabled">
             <ListView.ItemTemplate>
                 <DataTemplate x:DataType="vm:SelectableMissingItem">
-                    <StackPanel Orientation="Horizontal" Spacing="10" Padding="0,4">
-                        <CheckBox IsChecked="{x:Bind IsSelected, Mode=TwoWay}" Checked="Checkbox_Changed" Unchecked="Checkbox_Changed" VerticalAlignment="Top" />
-                        <StackPanel MaxWidth="460">
-                            <TextBlock Text="{x:Bind Item}" FontWeight="SemiBold" />
+                    <Grid Padding="0,4" ColumnSpacing="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <CheckBox Grid.Column="0" IsChecked="{x:Bind IsSelected, Mode=TwoWay}" Checked="Checkbox_Changed" Unchecked="Checkbox_Changed" VerticalAlignment="Top" />
+                        <StackPanel Grid.Column="1" Width="700" HorizontalAlignment="Left">
+                            <TextBlock Text="{x:Bind Item}" FontWeight="SemiBold" TextWrapping="Wrap" />
                             <TextBlock Text="{x:Bind InfoTexto}" FontSize="11" Foreground="Gray" TextWrapping="Wrap" />
                         </StackPanel>
-                    </StackPanel>
+                    </Grid>
                 </DataTemplate>
             </ListView.ItemTemplate>
         </ListView>

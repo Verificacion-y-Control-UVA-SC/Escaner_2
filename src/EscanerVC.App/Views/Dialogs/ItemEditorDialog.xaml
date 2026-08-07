@@ -12,8 +12,16 @@
     DefaultButton="Primary"
     PrimaryButtonClick="ContentDialog_PrimaryButtonClick">
 
-    <Grid Width="620" MaxHeight="520">
+    <ContentDialog.Resources>
+        <!-- El ContentDialogMaxWidth por defecto de WinUI3 es 548, menor que el Width=640
+             que pide el Grid de abajo: sin este override, la columna de Acciones (con el
+             botón de lápiz) queda recortada silenciosamente contra ese límite. -->
+        <x:Double x:Key="ContentDialogMaxWidth">700</x:Double>
+    </ContentDialog.Resources>
+
+    <Grid Width="640" MaxHeight="560">
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
@@ -22,7 +30,16 @@
         <TextBlock Grid.Row="0" Text="Modifica el Tipo de Proceso y/o Criterio de los items del último escaneo."
                    TextWrapping="Wrap" Margin="0,0,0,10" />
 
-        <Grid Grid.Row="1" Margin="0,0,0,6">
+        <Grid Grid.Row="1" Margin="0,0,0,10" ColumnSpacing="8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBox Grid.Column="0" x:Name="BuscarBox" PlaceholderText="Buscar item..." TextChanged="BuscarBox_TextChanged" />
+            <Button Grid.Column="1" Content="Limpiar" Click="LimpiarBusqueda_Click" />
+        </Grid>
+
+        <Grid Grid.Row="2" Margin="0,0,0,6">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="110" />
                 <ColumnDefinition Width="160" />
@@ -33,7 +50,7 @@
             <TextBlock Grid.Column="2" Text="Criterio" FontWeight="SemiBold" Foreground="Gray" />
         </Grid>
 
-        <ScrollViewer Grid.Row="2">
+        <ScrollViewer Grid.Row="3">
             <StackPanel x:Name="ItemsPanel" Spacing="6" />
         </ScrollViewer>
     </Grid>

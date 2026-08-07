@@ -7,7 +7,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:models="using:EscanerVC.Core.Models"
     mc:Ignorable="d"
-    Background="{StaticResource PageBackgroundBrush}">
+    Background="{ThemeResource PageBackgroundBrush}">
 
     <Grid Padding="28,20,28,20">
         <Grid.RowDefinitions>
@@ -19,13 +19,13 @@
         </Grid.RowDefinitions>
 
         <TextBlock Grid.Row="0" Text="Escáner" FontSize="24" FontWeight="SemiBold"
-                   Foreground="{StaticResource PrimaryTextBrush}" Margin="0,0,0,16" />
+                   Foreground="{ThemeResource PrimaryTextBrush}" Margin="0,0,0,16" />
 
         <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="10" Margin="0,0,0,10" VerticalAlignment="Center">
             <TextBox x:Name="CodigoBox" Width="320" PlaceholderText="Código de barras"
                      Text="{x:Bind ViewModel.CodigoInput, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                      KeyDown="CodigoBox_KeyDown" />
-            <Button Content="Buscar" Style="{StaticResource AccentButtonStyle}" FontWeight="SemiBold"
+            <Button Content="Buscar" Style="{StaticResource VyCAccentButtonStyle}" FontWeight="SemiBold"
                     Command="{x:Bind ViewModel.BuscarCommand}" />
             <TextBlock Text="{x:Bind ViewModel.Mensaje, Mode=OneWay}" Foreground="#C0392B" VerticalAlignment="Center"
                        Visibility="{x:Bind TieneTexto(ViewModel.Mensaje), Mode=OneWay}" />
@@ -33,7 +33,7 @@
 
         <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="10" Margin="0,0,0,14" VerticalAlignment="Center">
             <Button Content="Verificar Base" Click="VerificarBase_Click" />
-            <TextBlock Text="{x:Bind ViewModel.EstadoBase, Mode=OneWay}" Foreground="{StaticResource SecondaryTextBrush}" VerticalAlignment="Center"
+            <TextBlock Text="{x:Bind ViewModel.EstadoBase, Mode=OneWay}" Foreground="{ThemeResource SecondaryTextBrush}" VerticalAlignment="Center"
                        Visibility="{x:Bind TieneTexto(ViewModel.EstadoBase), Mode=OneWay}" />
             <Button Content="Editar Items" Click="EditarItems_Click"
                     IsEnabled="{x:Bind HayResultados(ViewModel.Resultados.Count), Mode=OneWay}" />
@@ -51,37 +51,33 @@
                 <ListView.ItemTemplate>
                     <DataTemplate x:DataType="models:SearchMatch">
                         <StackPanel Padding="10,8" Spacing="2">
-                            <TextBlock Text="{x:Bind Item}" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}" />
-                            <TextBlock Text="{x:Bind Resultado}" Foreground="{StaticResource SecondaryTextBrush}" FontSize="12" />
+                            <TextBlock Text="{x:Bind Item}" FontWeight="SemiBold" Foreground="{ThemeResource PrimaryTextBrush}" />
+                            <TextBlock Text="{x:Bind Resultado}" Foreground="{ThemeResource SecondaryTextBrush}" FontSize="12" />
                         </StackPanel>
                     </DataTemplate>
                 </ListView.ItemTemplate>
             </ListView>
 
-            <Border Grid.Column="1" Background="{StaticResource CardBackgroundBrush}" CornerRadius="8"
-                    Padding="18" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" VerticalAlignment="Top">
+            <Border Grid.Column="1" Background="{ThemeResource CardBackgroundBrush}" CornerRadius="8"
+                    Padding="18" BorderBrush="{ThemeResource BorderSubtleBrush}" BorderThickness="1" VerticalAlignment="Top">
                 <StackPanel Spacing="10">
-                    <TextBlock Text="Detalle" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}" />
+                    <TextBlock Text="Detalle" FontWeight="SemiBold" Foreground="{ThemeResource PrimaryTextBrush}" />
 
                     <StackPanel Spacing="2">
-                        <TextBlock Text="Item" FontSize="11" Foreground="{StaticResource SecondaryTextBrush}" />
-                        <TextBlock Text="{x:Bind ViewModel.ResultadoSeleccionado.Item, Mode=OneWay}" Foreground="{StaticResource PrimaryTextBrush}" TextWrapping="Wrap" />
+                        <TextBlock Text="Item" FontSize="11" Foreground="{ThemeResource SecondaryTextBrush}" />
+                        <TextBlock Text="{x:Bind ViewModel.ResultadoSeleccionado.Item, Mode=OneWay}" Foreground="{ThemeResource PrimaryTextBrush}" TextWrapping="Wrap" />
                     </StackPanel>
                     <StackPanel Spacing="2">
-                        <TextBlock Text="Resultado" FontSize="11" Foreground="{StaticResource SecondaryTextBrush}" />
-                        <TextBlock Text="{x:Bind ViewModel.ResultadoSeleccionado.Resultado, Mode=OneWay}" Foreground="{StaticResource PrimaryTextBrush}" TextWrapping="Wrap" />
+                        <TextBlock Text="Resultado" FontSize="11" Foreground="{ThemeResource SecondaryTextBrush}" />
+                        <TextBlock Text="{x:Bind ViewModel.ResultadoSeleccionado.Resultado, Mode=OneWay}" Foreground="{ThemeResource PrimaryTextBrush}" TextWrapping="Wrap" />
                     </StackPanel>
                     <StackPanel Spacing="2">
-                        <TextBlock Text="Norma" FontSize="11" Foreground="{StaticResource SecondaryTextBrush}" />
-                        <TextBlock Text="{x:Bind ViewModel.ResultadoSeleccionado.Nom, Mode=OneWay}" Foreground="{StaticResource PrimaryTextBrush}" TextWrapping="Wrap" />
+                        <TextBlock Text="Norma" FontSize="11" Foreground="{ThemeResource SecondaryTextBrush}" />
+                        <TextBlock Text="{x:Bind ViewModel.ResultadoSeleccionado.Nom, Mode=OneWay}" Foreground="{ThemeResource PrimaryTextBrush}" TextWrapping="Wrap" />
                     </StackPanel>
                     <StackPanel Spacing="2">
-                        <TextBlock Text="Detalles" FontSize="11" Foreground="{StaticResource SecondaryTextBrush}" />
-                        <TextBlock Text="{x:Bind ViewModel.ResultadoSeleccionado.Detalles, Mode=OneWay}" Foreground="{StaticResource PrimaryTextBrush}" TextWrapping="Wrap" />
-                    </StackPanel>
-                    <StackPanel Spacing="2">
-                        <TextBlock Text="Clave" FontSize="11" Foreground="{StaticResource SecondaryTextBrush}" />
-                        <TextBlock Text="{x:Bind ViewModel.ResultadoSeleccionado.Clave, Mode=OneWay}" Foreground="{StaticResource SecondaryTextBrush}" FontSize="12" TextWrapping="Wrap" />
+                        <TextBlock Text="Detalles" FontSize="11" Foreground="{ThemeResource SecondaryTextBrush}" />
+                        <TextBlock Text="{x:Bind ViewModel.ResultadoSeleccionado.Detalles, Mode=OneWay}" Foreground="{ThemeResource PrimaryTextBrush}" TextWrapping="Wrap" />
                     </StackPanel>
                 </StackPanel>
             </Border>
@@ -89,12 +85,12 @@
 
         <StackPanel Grid.Row="4" Orientation="Horizontal" Spacing="28" Margin="0,18,0,0" VerticalAlignment="Bottom">
             <StackPanel>
-                <TextBlock Text="Cajas escaneadas" FontSize="11" Foreground="{StaticResource SecondaryTextBrush}" />
-                <TextBlock Text="{x:Bind ViewModel.CajasEscaneadas, Mode=OneWay}" FontSize="22" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}" />
+                <TextBlock Text="Cajas escaneadas" FontSize="11" Foreground="{ThemeResource SecondaryTextBrush}" />
+                <TextBlock Text="{x:Bind ViewModel.CajasEscaneadas, Mode=OneWay}" FontSize="22" FontWeight="SemiBold" Foreground="{ThemeResource PrimaryTextBrush}" />
             </StackPanel>
             <StackPanel>
-                <TextBlock Text="Total de escaneos" FontSize="11" Foreground="{StaticResource SecondaryTextBrush}" />
-                <TextBlock Text="{x:Bind ViewModel.TotalEscaneos, Mode=OneWay}" FontSize="22" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}" />
+                <TextBlock Text="Total de escaneos" FontSize="11" Foreground="{ThemeResource SecondaryTextBrush}" />
+                <TextBlock Text="{x:Bind ViewModel.TotalEscaneos, Mode=OneWay}" FontSize="22" FontWeight="SemiBold" Foreground="{ThemeResource PrimaryTextBrush}" />
             </StackPanel>
             <Button Content="Resetear estadísticas" Command="{x:Bind ViewModel.ResetearEstadisticasCommand}" VerticalAlignment="Bottom" Margin="16,0,0,4" />
             <Button Content="Exportar reporte" Click="ExportarReporte_Click" VerticalAlignment="Bottom" Margin="0,0,0,4" />

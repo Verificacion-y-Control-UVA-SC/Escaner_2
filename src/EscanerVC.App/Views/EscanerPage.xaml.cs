@@ -1,4 +1,5 @@
 using EscanerVC_App.Helpers;
+using EscanerVC_App.Services;
 using EscanerVC_App.ViewModels;
 using EscanerVC_App.Views.Dialogs;
 using Microsoft.Extensions.DependencyInjection;
@@ -107,7 +108,11 @@ public sealed partial class EscanerPage : Page
 
         var infoPorItem = ViewModel.ObtenerFilaReportePorItem();
         var items = ViewModel.Resultados.Select(r => r.Item).ToList();
-        var editor = new ItemEditorDialog(items, infoPorItem) { XamlRoot = XamlRoot };
+        var editor = new ItemEditorDialog(items, infoPorItem)
+        {
+            XamlRoot = XamlRoot,
+            RequestedTheme = App.Services.GetRequiredService<ThemeService>().CurrentElementTheme,
+        };
 
         if (await editor.ShowAsync() != ContentDialogResult.Primary)
         {

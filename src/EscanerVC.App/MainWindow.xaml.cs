@@ -1,4 +1,6 @@
+using EscanerVC_App.Services;
 using EscanerVC_App.Views;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Xaml;
 using Windows.Graphics;
 
@@ -21,6 +23,10 @@ public sealed partial class MainWindow : Window
 
         AppWindow.SetIcon("Assets/AppIcon.ico");
         AppWindow.Resize(new SizeInt32(1150, 780));
+
+        // Aplica el tema claro/oscuro guardado (incluye colorear a mano los botones de
+        // minimizar/maximizar/cerrar: ver ThemeService, esos no siguen el tema de XAML).
+        App.Services.GetRequiredService<ThemeService>().AttachWindow(this, RootGrid);
 
         RootFrame.Navigate(typeof(LoginPage));
     }

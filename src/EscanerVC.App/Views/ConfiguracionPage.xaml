@@ -6,17 +6,17 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d"
-    Background="{StaticResource PageBackgroundBrush}">
+    Background="{ThemeResource PageBackgroundBrush}">
 
     <ScrollViewer Padding="28,20,28,20">
         <StackPanel Spacing="18" MaxWidth="720" HorizontalAlignment="Left">
-            <TextBlock Text="Configuración" FontSize="24" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}" />
+            <TextBlock Text="Configuración" FontSize="24" FontWeight="SemiBold" Foreground="{ThemeResource PrimaryTextBrush}" />
 
             <!-- CLP -->
-            <Border Background="{StaticResource CardBackgroundBrush}" CornerRadius="8" Padding="16" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1">
+            <Border Background="{ThemeResource CardBackgroundBrush}" CornerRadius="8" Padding="16" BorderBrush="{ThemeResource BorderSubtleBrush}" BorderThickness="1">
                 <StackPanel Spacing="8">
-                    <TextBlock Text="Archivo CLP" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}" />
-                    <TextBlock Text="{x:Bind MostrarRuta(ViewModel.ClpPath), Mode=OneWay}" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="Wrap" />
+                    <TextBlock Text="Archivo CLP" FontWeight="SemiBold" Foreground="{ThemeResource PrimaryTextBrush}" />
+                    <TextBlock Text="{x:Bind MostrarRuta(ViewModel.ClpPath), Mode=OneWay}" Foreground="{ThemeResource SecondaryTextBrush}" TextWrapping="Wrap" />
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <Button Content="Cargar archivo CLP…" Click="CargarClp_Click" />
                         <Button Content="Quitar" Command="{x:Bind ViewModel.LimpiarClpCommand}" />
@@ -25,10 +25,10 @@
             </Border>
 
             <!-- SHU -->
-            <Border Background="{StaticResource CardBackgroundBrush}" CornerRadius="8" Padding="16" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1">
+            <Border Background="{ThemeResource CardBackgroundBrush}" CornerRadius="8" Padding="16" BorderBrush="{ThemeResource BorderSubtleBrush}" BorderThickness="1">
                 <StackPanel Spacing="8">
-                    <TextBlock Text="Archivo SHU" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}" />
-                    <TextBlock Text="{x:Bind MostrarRuta(ViewModel.ShuPath), Mode=OneWay}" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="Wrap" />
+                    <TextBlock Text="Archivo SHU" FontWeight="SemiBold" Foreground="{ThemeResource PrimaryTextBrush}" />
+                    <TextBlock Text="{x:Bind MostrarRuta(ViewModel.ShuPath), Mode=OneWay}" Foreground="{ThemeResource SecondaryTextBrush}" TextWrapping="Wrap" />
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <Button Content="Cargar archivo SHU…" Click="CargarShu_Click" />
                         <Button Content="Quitar" Command="{x:Bind ViewModel.LimpiarShuCommand}" />
@@ -37,10 +37,10 @@
             </Border>
 
             <!-- Reporte -->
-            <Border Background="{StaticResource CardBackgroundBrush}" CornerRadius="8" Padding="16" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1">
+            <Border Background="{ThemeResource CardBackgroundBrush}" CornerRadius="8" Padding="16" BorderBrush="{ThemeResource BorderSubtleBrush}" BorderThickness="1">
                 <StackPanel Spacing="8">
-                    <TextBlock Text="Tipos de Proceso" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}" />
-                    <TextBlock Text="{x:Bind MostrarRuta(ViewModel.ReportePath), Mode=OneWay}" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="Wrap" />
+                    <TextBlock Text="Tipos de Proceso" FontWeight="SemiBold" Foreground="{ThemeResource PrimaryTextBrush}" />
+                    <TextBlock Text="{x:Bind MostrarRuta(ViewModel.ReportePath), Mode=OneWay}" Foreground="{ThemeResource SecondaryTextBrush}" TextWrapping="Wrap" />
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <Button Content="Cargar archivo…" Click="CargarReporte_Click" />
                         <Button Content="Quitar" Command="{x:Bind ViewModel.LimpiarReporteCommand}" />
@@ -49,11 +49,11 @@
             </Border>
 
             <!-- Base de datos general -->
-            <Border Background="{StaticResource CardBackgroundBrush}" CornerRadius="8" Padding="16" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1">
+            <Border Background="{ThemeResource CardBackgroundBrush}" CornerRadius="8" Padding="16" BorderBrush="{ThemeResource BorderSubtleBrush}" BorderThickness="1">
                 <StackPanel Spacing="8">
-                    <TextBlock Text="Base de datos general" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}" />
-                    <TextBlock Text="{x:Bind MostrarRuta(ViewModel.BaseDatosPath), Mode=OneWay}" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="Wrap" />
-                    <TextBlock Text="{x:Bind ViewModel.EstadoBaseDatos, Mode=OneWay}" Foreground="{StaticResource SecondaryTextBrush}" />
+                    <TextBlock Text="Base de datos general" FontWeight="SemiBold" Foreground="{ThemeResource PrimaryTextBrush}" />
+                    <TextBlock Text="{x:Bind MostrarRuta(ViewModel.BaseDatosPath), Mode=OneWay}" Foreground="{ThemeResource SecondaryTextBrush}" TextWrapping="Wrap" />
+                    <TextBlock Text="{x:Bind ViewModel.EstadoBaseDatos, Mode=OneWay}" Foreground="{ThemeResource SecondaryTextBrush}" />
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <Button Content="Cargar base de datos…" Click="CargarBase_Click" />
                         <Button Content="Quitar" Command="{x:Bind ViewModel.LimpiarBaseCommand}" />
@@ -62,22 +62,31 @@
             </Border>
 
             <!-- Índice de búsqueda -->
-            <Border Background="{StaticResource CardBackgroundBrush}" CornerRadius="8" Padding="16" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1">
+            <Border Background="{ThemeResource CardBackgroundBrush}" CornerRadius="8" Padding="16" BorderBrush="{ThemeResource BorderSubtleBrush}" BorderThickness="1">
                 <StackPanel Spacing="8">
-                    <TextBlock Text="Índice de búsqueda" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}" />
-                    <TextBlock Text="{x:Bind FormatoRegistros(ViewModel.TotalRegistrosIndice), Mode=OneWay}" Foreground="{StaticResource SecondaryTextBrush}" />
-                    <TextBlock Text="{x:Bind FormatoUltimaActualizacion(ViewModel.UltimaActualizacion), Mode=OneWay}" Foreground="{StaticResource SecondaryTextBrush}" />
+                    <TextBlock Text="Índice de búsqueda" FontWeight="SemiBold" Foreground="{ThemeResource PrimaryTextBrush}" />
+                    <TextBlock Text="{x:Bind FormatoRegistros(ViewModel.TotalRegistrosIndice), Mode=OneWay}" Foreground="{ThemeResource SecondaryTextBrush}" />
+                    <TextBlock Text="{x:Bind FormatoUltimaActualizacion(ViewModel.UltimaActualizacion), Mode=OneWay}" Foreground="{ThemeResource SecondaryTextBrush}" />
                     <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-                        <Button Content="Actualizar índice" Style="{StaticResource AccentButtonStyle}" FontWeight="SemiBold"
+                        <Button Content="Actualizar índice" Style="{StaticResource VyCAccentButtonStyle}" FontWeight="SemiBold"
                                 Command="{x:Bind ViewModel.ActualizarIndiceCommand}" IsEnabled="{x:Bind NoEsta(ViewModel.IsBusy), Mode=OneWay}" />
                         <ProgressRing IsActive="{x:Bind ViewModel.IsBusy, Mode=OneWay}" Width="20" Height="20" />
                     </StackPanel>
                 </StackPanel>
             </Border>
 
+            <!-- Apariencia -->
+            <Border Background="{ThemeResource CardBackgroundBrush}" CornerRadius="8" Padding="16" BorderBrush="{ThemeResource BorderSubtleBrush}" BorderThickness="1">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Apariencia" FontWeight="SemiBold" Foreground="{ThemeResource PrimaryTextBrush}" />
+                    <ToggleSwitch Header="Modo oscuro" OnContent="Activado" OffContent="Desactivado"
+                                  IsOn="{x:Bind ViewModel.IsDarkMode, Mode=TwoWay}" />
+                </StackPanel>
+            </Border>
+
             <TextBlock Text="{x:Bind ViewModel.StatusMessage, Mode=OneWay}"
                        Visibility="{x:Bind TieneTexto(ViewModel.StatusMessage), Mode=OneWay}"
-                       Foreground="{StaticResource PrimaryTextBrush}" TextWrapping="Wrap" />
+                       Foreground="{ThemeResource PrimaryTextBrush}" TextWrapping="Wrap" />
         </StackPanel>
     </ScrollViewer>
 </Page>

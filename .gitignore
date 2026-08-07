@@ -29,3 +29,6 @@ TestResults/
 ## Archivos de prueba para probar la app manualmente (copia local, no la fuente de verdad -
 ## esa vive en tests/EscanerVC.Core.Tests/Fixtures)
 /Archivos de prueba/
+
+## Instalador compilado (se genera con installer/build.ps1, no se versiona)
+installer/output/

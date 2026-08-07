@@ -2,6 +2,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using EscanerVC.Core.Models;
 using EscanerVC.Core.Services;
+using EscanerVC_App.Services;
 
 namespace EscanerVC_App.ViewModels;
 
@@ -15,6 +16,7 @@ public partial class ConfiguracionViewModel : ObservableObject
     private readonly PersistenceService _persistence;
     private readonly ExcelIndexService _excelIndexService;
     private readonly BaseVerificationService _baseVerification;
+    private readonly ThemeService _themeService;
 
     [ObservableProperty] private string _clpPath = "";
     [ObservableProperty] private string _shuPath = "";
@@ -26,15 +28,22 @@ public partial class ConfiguracionViewModel : ObservableObject
     [ObservableProperty] private int _totalRegistrosIndice;
     [ObservableProperty] private bool _isBusy;
     [ObservableProperty] private string? _statusMessage;
+    [ObservableProperty] private bool _isDarkMode;
 
-    public ConfiguracionViewModel(PersistenceService persistence, ExcelIndexService excelIndexService, BaseVerificationService baseVerification)
+    public ConfiguracionViewModel(
+        PersistenceService persistence, ExcelIndexService excelIndexService,
+        BaseVerificationService baseVerification, ThemeService themeService)
     {
         _persistence = persistence;
         _excelIndexService = excelIndexService;
         _baseVerification = baseVerification;
+        _themeService = themeService;
+        _isDarkMode = _themeService.IsDarkMode;
 
         CargarDesdeConfig();
     }
+
+    partial void OnIsDarkModeChanged(bool value) => _themeService.SetDarkMode(value);
 
     private void CargarDesdeConfig()
     {

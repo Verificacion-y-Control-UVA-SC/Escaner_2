@@ -9,9 +9,37 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
-                <ResourceDictionary Source="Theme/LightGoldTheme.xaml" />
             </ResourceDictionary.MergedDictionaries>
-            <!-- Other app resources here -->
+            <!--
+                Un tema por clave (Light/Dark): WinUI resuelve automáticamente el que
+                coincide con el RequestedTheme/ActualTheme vigente en cada elemento, así
+                que alternar tema (ver ThemeService) no requiere intercambiar diccionarios
+                a mano.
+            -->
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <ResourceDictionary.MergedDictionaries>
+                        <ResourceDictionary Source="Theme/LightGoldTheme.xaml" />
+                    </ResourceDictionary.MergedDictionaries>
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <ResourceDictionary.MergedDictionaries>
+                        <ResourceDictionary Source="Theme/DarkGoldTheme.xaml" />
+                    </ResourceDictionary.MergedDictionaries>
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+
+            <!--
+                AccentButtonStyle (de WinUI) resuelve su fondo con StaticResource hacia su
+                propia copia interna de AccentFillColorDefaultBrush, así que sobreescribir esa
+                clave en nuestros ThemeDictionaries de arriba no lo alcanza. Este estilo propio
+                lo hereda todo de AccentButtonStyle pero pisa el Background con un brush que sí
+                es nuestro (VyCAccentButtonBackgroundBrush, definido por tema en
+                Light/DarkGoldTheme.xaml) para poder controlar el color de verdad.
+            -->
+            <Style x:Key="VyCAccentButtonStyle" TargetType="Button" BasedOn="{StaticResource AccentButtonStyle}">
+                <Setter Property="Background" Value="{ThemeResource VyCAccentButtonBackgroundBrush}" />
+            </Style>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

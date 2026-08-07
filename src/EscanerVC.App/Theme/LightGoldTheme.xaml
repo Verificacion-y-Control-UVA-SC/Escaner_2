@@ -1,6 +1,7 @@
 <ResourceDictionary
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:media="using:Microsoft.UI.Xaml.Media.Imaging">
 
     <!--
         Tema claro V&C: fondo blanco, acento #ECD925 (dorado corporativo), texto negro.
@@ -28,6 +29,14 @@
     <SolidColorBrush x:Key="TextOnAccentFillColorSelectedTextBrush" Color="#000000" />
     <SolidColorBrush x:Key="AccentButtonForeground" Color="#000000" />
 
+    <!-- Fondo de los botones de acento propios de la app (ver VyCAccentButtonStyle en
+         App.xaml). En claro coincide con lo que ya mostraba AccentButtonStyle por defecto
+         (SystemAccentColorDark1) — sin cambios de aspecto aquí, solo en DarkGoldTheme.xaml
+         donde el usuario pidió un dorado más saturado. -->
+    <SolidColorBrush x:Key="VyCAccentButtonBackgroundBrush" Color="#C9B920" />
+    <SolidColorBrush x:Key="VyCAccentButtonBackgroundPointerOverBrush" Color="#C9B920" Opacity="0.9" />
+    <SolidColorBrush x:Key="VyCAccentButtonBackgroundPressedBrush" Color="#C9B920" Opacity="0.8" />
+
     <!-- Brushes propios para uso explícito en las páginas. -->
     <SolidColorBrush x:Key="PrimaryGoldBrush" Color="#ECD925" />
     <SolidColorBrush x:Key="PrimaryTextBrush" Color="#000000" />
@@ -35,5 +44,11 @@
     <SolidColorBrush x:Key="PageBackgroundBrush" Color="#FFFFFF" />
     <SolidColorBrush x:Key="CardBackgroundBrush" Color="#F7F7F7" />
     <SolidColorBrush x:Key="BorderSubtleBrush" Color="#E0E0E0" />
+
+    <!-- Panel del logo en el login: igual a CardBackgroundBrush en claro, DarkGoldTheme.xaml la oscurece a #282828. -->
+    <SolidColorBrush x:Key="LoginPanelBackgroundBrush" Color="#F7F7F7" />
+
+    <!-- Logo del login: negro sobre fondo claro; DarkGoldTheme.xaml define la versión blanca. -->
+    <media:BitmapImage x:Key="LoginLogoSource" UriSource="/Assets/Logo.png" />
 
 </ResourceDictionary>
