@@ -6,14 +6,11 @@ namespace EscanerVC.Core.Services.Auth;
 /// <summary>
 /// Valida credenciales llamando a la función Postgres verificar_credenciales(usuario,
 /// password) vía la API REST de Supabase (PostgREST), usando la llave pública
-/// ("publishable"/anon). Reemplaza a <see cref="GoogleSheetsAuthService"/> como fuente de
-/// credenciales: la hoja de Google Sheets original guardaba las contraseñas en texto
-/// plano y requería traer todas las filas y recorrerlas a mano; aquí la tabla vive en
-/// Postgres con contraseñas hasheadas (bcrypt vía pgcrypto) y la comparación ocurre
-/// dentro de la base — la app nunca ve ni la tabla ni los hashes, solo el resultado de
-/// la función (ver db/schema.sql). La tabla tiene Row Level Security activado sin
-/// políticas, así que ni siquiera con esta llave se puede leer directamente: lo único
-/// que la llave pública puede hacer es invocar esa función.
+/// ("publishable"/anon). La tabla vive en Postgres con contraseñas hasheadas (bcrypt vía
+/// pgcrypto) y la comparación ocurre dentro de la base — la app nunca ve ni la tabla ni
+/// los hashes, solo el resultado de la función (ver db/schema.sql). La tabla tiene Row
+/// Level Security activado sin políticas, así que ni siquiera con esta llave se puede
+/// leer directamente: lo único que la llave pública puede hacer es invocar esa función.
 /// </summary>
 public sealed class SupabaseAuthService : IUserCredentialsSource, IDisposable
 {

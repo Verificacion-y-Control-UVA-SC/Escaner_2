@@ -5,6 +5,11 @@
     <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
     <RootNamespace>EscanerVC_App</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- Ícono embebido en el .exe (lo que Explorador/barra de tareas muestran). Distinto de
+         AppWindow.SetIcon en MainWindow.xaml.cs, que solo pinta el ícono dentro de la barra
+         de título propia de la app en runtime: sin esto, el .exe siempre muestra el ícono
+         genérico de .NET sin importar cuántas veces se reemplace el archivo. -->
+    <ApplicationIcon>..\..\assets\Escaner.ico</ApplicationIcon>
     <Platforms>x86;x64;ARM64</Platforms>
     <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">win-$([System.Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture.ToString().ToLowerInvariant())</RuntimeIdentifier>
     <PublishProfile Condition="Exists('Properties\PublishProfiles\win-$(Platform).pubxml')">win-$(Platform).pubxml</PublishProfile>
@@ -21,6 +26,9 @@
       ejecutable que corre en cualquier máquina sin instalar nada.
     -->
     <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <!-- Requerido para que PublishSingleFile funcione (ver Properties/PublishProfiles): la app
+         siempre corrió sin identidad de paquete MSIX, esto solo lo hace explícito. -->
+    <WindowsPackageType>None</WindowsPackageType>
   </PropertyGroup>
 
   <ItemGroup>
@@ -40,8 +48,6 @@
     <Content Include="Assets\Wide310x150Logo.scale-200.png" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Assets\Logo.png" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="..\..\assets\Logo Hd BL.png" Link="Assets\LogoDark.png" CopyToOutputDirectory="PreserveNewest" />
-    <!-- Credencial de la service account de Google (ver .gitignore: **/credentials.json nunca se versiona). -->
-    <Content Include="credentials.json" CopyToOutputDirectory="PreserveNewest" Condition="Exists('credentials.json')" />
   </ItemGroup>
 
   <ItemGroup>
@@ -85,11 +91,19 @@
     <HasPackageAndPublishMenu>true</HasPackageAndPublishMenu>
   </PropertyGroup>
 
-  <!-- Publish Properties -->
+  <!--
+    PublishTrimmed queda desactivado a propósito: rompía en runtime (sin error de
+    compilación, solo warnings IL2026) la serialización JSON reflexiva que usa toda la
+    app: el payload del login contra Supabase (tipo anónimo), config.json, indice.json,
+    accesos_local.json, etc. Confirmado en vivo: con trimming activado, cualquier intento
+    de login lanzaba una excepción silenciosa (atrapada por un catch genérico en
+    LoginViewModel que siempre muestra "Error al validar credenciales", sin importar si
+    las credenciales eran correctas). El tamaño extra del publish no compensa un login
+    roto para el usuario final.
+  -->
   <PropertyGroup>
     <PublishReadyToRun Condition="'$(Configuration)' == 'Debug'">False</PublishReadyToRun>
     <PublishReadyToRun Condition="'$(Configuration)' != 'Debug'">True</PublishReadyToRun>
-    <PublishTrimmed Condition="'$(Configuration)' == 'Debug'">False</PublishTrimmed>
-    <PublishTrimmed Condition="'$(Configuration)' != 'Debug'">True</PublishTrimmed>
+    <PublishTrimmed>False</PublishTrimmed>
   </PropertyGroup>
 </Project>

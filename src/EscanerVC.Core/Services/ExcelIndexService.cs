@@ -230,7 +230,7 @@ public sealed class ExcelIndexService
     public sealed record FilaReporte(string TipoProceso, string Norma, string Criterio, string Descripcion);
 
     /// <summary>
-    /// Item crudo -> fila completa del reporte (tipo de proceso, norma, criterio,
+    /// Item limpio -> fila completa del reporte (tipo de proceso, norma, criterio,
     /// descripción), quedándose con la PRIMERA fila que lo menciona. Port consolidado de
     /// tres búsquedas equivalentes del original que solo diferían en qué columnas
     /// tomaban de la misma fila encontrada (siempre "primera coincidencia, break"):
@@ -239,6 +239,15 @@ public sealed class ExcelIndexService
     /// obtener_nom_y_descripcion_desde_tipos_proceso, y la de tipo/criterio dentro del
     /// editor de items (abrir_editor_items) — las tres leían el mismo archivo por
     /// separado cada vez que se necesitaban; aquí es un solo recorrido reutilizable.
+    ///
+    /// Clave por item LIMPIO (<see cref="LimpiarItem"/>), no crudo: los items que se
+    /// iteran al generar el reporte (<c>data.ItemsEscaneados</c>) vienen del índice de
+    /// búsqueda, que ya está limpio (dígitos, sin ceros a la izquierda) — igual que
+    /// <see cref="ConstruirReporteDict"/>. Buscar por texto crudo sin limpiar (bug real
+    /// heredado del original, donde _obtener_datos_item_especifico compara contra
+    /// pd.read_excel sin limpiar) hace que la búsqueda falle en cuanto el texto crudo de
+    /// la celda no sea idéntico a su forma limpia (ceros a la izquierda, notación
+    /// numérica, etc.), dejando Tipo de Proceso/Norma en blanco para casi todos los items.
     /// </summary>
     public Dictionary<string, FilaReporte> ObtenerPrimeraFilaReportePorItem(string reportePath)
     {
@@ -247,7 +256,7 @@ public sealed class ExcelIndexService
         for (var r = 1; r < tabla.Rows.Count; r++)
         {
             var fila = tabla.Rows[r];
-            var item = ObtenerTexto(fila, 0).Trim();
+            var item = LimpiarItem(ObtenerTexto(fila, 0));
             if (item.Length == 0 || map.ContainsKey(item))
             {
                 continue;
@@ -269,10 +278,16 @@ public sealed class ExcelIndexService
     private const int ShuColumnaModelo = 14;
 
     /// <summary>
-    /// Item crudo -> (modelo, factura, cantidad), quedándose con la PRIMERA fila que lo
+    /// Item limpio -> (modelo, factura, cantidad), quedándose con la PRIMERA fila que lo
     /// menciona. SHU no tiene columna de factura (siempre ""). Si la cantidad termina en
     /// 0 (celda vacía, valor "0" explícito o texto no numérico) se fuerza a 1, igual que
     /// el "if not cantidad: cantidad = 1" del final de _obtener_datos_item_especifico.
+    ///
+    /// Clave por item LIMPIO, no crudo — mismo motivo que <see cref="ObtenerPrimeraFilaReportePorItem"/>:
+    /// data.ItemsEscaneados ya viene limpio del índice de búsqueda, así que buscar por
+    /// texto crudo sin limpiar deja Model Code/Factura/Cantidad en blanco (o forzados al
+    /// valor por defecto) para cualquier item cuyo texto crudo en la celda no coincida
+    /// carácter por carácter con su forma limpia.
     /// </summary>
     public Dictionary<string, ItemReportDetails> ObtenerDetallesPorItem(string archivoPath, TipoArchivo tipoArchivo)
     {
@@ -283,7 +298,7 @@ public sealed class ExcelIndexService
         for (var r = 1; r < tabla.Rows.Count; r++)
         {
             var fila = tabla.Rows[r];
-            var item = ObtenerTexto(fila, columnaItem).Trim();
+            var item = LimpiarItem(ObtenerTexto(fila, columnaItem));
             if (item.Length == 0 || map.ContainsKey(item))
             {
                 continue;

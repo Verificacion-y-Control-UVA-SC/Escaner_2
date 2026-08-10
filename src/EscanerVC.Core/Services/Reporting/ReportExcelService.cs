@@ -14,7 +14,17 @@ namespace EscanerVC.Core.Services.Reporting;
 /// de Proceso COMPLETOS desde disco en cada llamada (O(items × filas)). Aquí se
 /// construyen los lookups una sola vez (ExcelIndexService.ObtenerDetallesPorItem /
 /// ObtenerPrimeraFilaReportePorItem) y se consultan en O(1) por item — incluida la
-/// "primera coincidencia gana" del original. El resultado por item es idéntico.
+/// "primera coincidencia gana" del original.
+///
+/// Dos diferencias deliberadas de comportamiento respecto al original, pedidas
+/// directamente por el usuario tras detectarlas en producción:
+/// (1) esos lookups ahora buscan por item LIMPIO (ver ExcelIndexService.LimpiarItem), no
+///     crudo — el original comparaba el item contra el texto crudo de la celda sin
+///     limpiar, lo que fallaba (dejando Cantidad forzada a 1 y Model/Factura/Tipo/Norma
+///     en blanco) en cuanto el texto crudo no era idéntico a su forma limpia;
+/// (2) "Item Code CLP"/"Item Code SHU" solo se llenan para la columna del tipo de
+///     archivo activo, no ambas — el original llenaba las dos columnas con el mismo
+///     item sin importar si el archivo activo era CLP o SHU.
 /// </summary>
 public sealed class ReportExcelService
 {
@@ -67,11 +77,13 @@ public sealed class ReportExcelService
                 var modelShu = tipoArchivo == TipoArchivo.Shu ? detalle.ModelCode : "";
                 var facturaClp = tipoArchivo == TipoArchivo.Clp ? detalle.Factura : "";
                 const string facturaShu = ""; // SHU no tiene columna de factura, igual que el original
+                var itemCodeClp = tipoArchivo == TipoArchivo.Clp ? item : "";
+                var itemCodeShu = tipoArchivo == TipoArchivo.Shu ? item : "";
 
                 EscribirFilaDatos(ws, rowNum, new[]
                 {
-                    SafeExcelValue(item), // Item Code CLP: siempre el item crudo, sin importar el tipo activo (igual que el original)
-                    SafeExcelValue(item), // Item Code SHU: idem
+                    SafeExcelValue(itemCodeClp), // Item Code CLP: solo si el archivo activo es CLP
+                    SafeExcelValue(itemCodeShu), // Item Code SHU: solo si el archivo activo es SHU
                     SafeExcelValue(modelClp),
                     SafeExcelValue(modelShu),
                     SafeExcelValue(facturaClp),

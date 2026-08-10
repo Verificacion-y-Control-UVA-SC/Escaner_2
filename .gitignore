@@ -30,5 +30,5 @@ TestResults/
 ## esa vive en tests/EscanerVC.Core.Tests/Fixtures)
 /Archivos de prueba/
 
-## Instalador compilado (se genera con installer/build.ps1, no se versiona)
-installer/output/
+## Distribución compilada (se genera con publish.ps1, no se versiona)
+dist/

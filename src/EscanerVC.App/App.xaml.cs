@@ -25,12 +25,6 @@ public partial class App : Application
     private const string SupabaseUrl = "https://pdjsntxdvgvtcughilat.supabase.co";
     private const string SupabasePublishableKey = "sb_publishable_2dc36kJSqzfHQ8gBczSfIQ_E1eECupu";
 
-    // Login por Google Sheets (fase anterior): la credencial de la service account que
-    // traía el repo original está incompleta/rota (private_key_id redactado) y ya no se
-    // usa por defecto. El código queda por si se recupera una credencial válida — no se
-    // borró para no tirar el trabajo de la Fase 3.
-    private const string GoogleSpreadsheetId = "1uv4Cu3m8DDr8r-3JJn9LUDyVHFxwuPiEwTEFExlmwI8";
-
     public static IServiceProvider Services { get; private set; } = null!;
     public static Window? MainWindowInstance { get; private set; }
 
