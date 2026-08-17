@@ -6,25 +6,24 @@ using EscanerVC.Core.Models;
 namespace EscanerVC.Core.Services.Reporting;
 
 /// <summary>
-/// Genera el Excel de detalle por item + resumen. Port funcional de
+/// Genera el Excel de detalle por item + resumen. Equivale a
 /// ExcelReportGenerator.generate_report (report_generator.py).
 ///
-/// Diferencia deliberada de rendimiento: el original llama _obtener_datos_item_especifico
-/// por cada item escaneado, y esa función vuelve a leer el archivo CLP/SHU y el de Tipos
-/// de Proceso COMPLETOS desde disco en cada llamada (O(items × filas)). Aquí se
-/// construyen los lookups una sola vez (ExcelIndexService.ObtenerDetallesPorItem /
-/// ObtenerPrimeraFilaReportePorItem) y se consultan en O(1) por item — incluida la
-/// "primera coincidencia gana" del original.
+/// Cambio de rendimiento a propósito: el original llama _obtener_datos_item_especifico
+/// por cada item escaneado, y esa función relee el archivo CLP/SHU y el de Tipos de
+/// Proceso COMPLETOS desde disco cada vez (O(items × filas)). Acá armamos los lookups
+/// una sola vez (ExcelIndexService.ObtenerDetallesPorItem / ObtenerPrimeraFilaReportePorItem)
+/// y se consultan en O(1) por item, respetando el "primera coincidencia gana" del original.
 ///
-/// Dos diferencias deliberadas de comportamiento respecto al original, pedidas
-/// directamente por el usuario tras detectarlas en producción:
-/// (1) esos lookups ahora buscan por item LIMPIO (ver ExcelIndexService.LimpiarItem), no
-///     crudo — el original comparaba el item contra el texto crudo de la celda sin
-///     limpiar, lo que fallaba (dejando Cantidad forzada a 1 y Model/Factura/Tipo/Norma
-///     en blanco) en cuanto el texto crudo no era idéntico a su forma limpia;
-/// (2) "Item Code CLP"/"Item Code SHU" solo se llenan para la columna del tipo de
-///     archivo activo, no ambas — el original llenaba las dos columnas con el mismo
-///     item sin importar si el archivo activo era CLP o SHU.
+/// También hay dos cambios de comportamiento respecto al original, pedidos por el
+/// usuario después de verlos fallar en producción:
+/// 1) los lookups ahora buscan por item LIMPIO (ver ExcelIndexService.LimpiarItem), no
+///    crudo. El original comparaba contra el texto crudo de la celda sin limpiar, así
+///    que fallaba (Cantidad se quedaba en 1 y Model/Factura/Tipo/Norma en blanco) en
+///    cuanto el texto crudo no era idéntico a su forma limpia.
+/// 2) "Item Code CLP"/"Item Code SHU" solo se llenan para la columna del tipo de archivo
+///    activo, no las dos — antes se llenaban ambas con el mismo item sin importar si el
+///    archivo activo era CLP o SHU.
 /// </summary>
 public sealed class ReportExcelService
 {
@@ -204,10 +203,11 @@ public sealed class ReportExcelService
     }
 
     /// <summary>
-    /// Nombre de "contenedor" que se repite en cada fila de item (viene directo de la
-    /// ruta del reporte de Tipos de Proceso, no de ReportData.NombreReporte — son cálculos
-    /// independientes en el original, cada uno con su propia regex, y pueden divergir si
-    /// el reporte configurado cambió después de la última actualización de índice).
+    /// Nombre de "contenedor" que se repite en cada fila de item. Sale directo de la ruta
+    /// del reporte de Tipos de Proceso, no de ReportData.NombreReporte — en el original
+    /// son dos cálculos separados, cada uno con su propia regex, así que pueden no
+    /// coincidir si el reporte configurado cambió después de la última actualización de
+    /// índice.
     /// </summary>
     private static string ResolverContenedorNombre(string reportePath)
     {

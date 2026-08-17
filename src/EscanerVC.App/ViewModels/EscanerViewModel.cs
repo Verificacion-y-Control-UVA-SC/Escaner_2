@@ -9,7 +9,7 @@ namespace EscanerVC_App.ViewModels;
 
 /// <summary>
 /// ViewModel de la pestaña Escáner: búsqueda de códigos, verificación contra la base
-/// general, estadísticas y exportación de reporte. Port funcional de buscar_codigo,
+/// general, estadísticas y exportación de reporte. Equivale a buscar_codigo,
 /// _detectar_y_guardar_items_faltantes y exportar_estadisticas en Escaner_1_0_1a.py.
 /// </summary>
 public partial class EscanerViewModel : ObservableObject
@@ -259,7 +259,7 @@ public partial class EscanerViewModel : ObservableObject
             return 0;
         }
 
-        // Port de guardar_cambios_items: reconstruir el índice y recargar la base general.
+        // Como en guardar_cambios_items: hay que reconstruir el índice y recargar la base general.
         var tipoArchivo = TipoArchivoExtensions.ParseConfigValue(config.TipoArchivoActivo);
         var archivoActivo = tipoArchivo == TipoArchivo.Clp ? config.Clp : config.Shu;
         if (!string.IsNullOrEmpty(archivoActivo) && File.Exists(archivoActivo))

@@ -7,10 +7,10 @@ using Windows.UI;
 namespace EscanerVC_App.Services;
 
 /// <summary>
-/// Aplica y persiste el tema claro/oscuro de la app. Los botones de minimizar/
-/// maximizar/cerrar los dibuja Windows en la zona no-cliente y no siguen el
-/// RequestedTheme de XAML (ver MainWindow.xaml.cs), así que hay que colorearlos a mano
-/// en cada cambio de tema en vez de dejarlos resolverse solos vía ThemeDictionaries.
+/// Aplica y guarda el tema claro/oscuro de la app. Los botones de minimizar/maximizar/
+/// cerrar los dibuja Windows en la zona no-cliente y no siguen el RequestedTheme de XAML
+/// (ver MainWindow.xaml.cs), así que toca colorearlos a mano en cada cambio de tema en
+/// vez de dejar que se resuelvan solos vía ThemeDictionaries.
 /// </summary>
 public sealed class ThemeService
 {
@@ -21,9 +21,9 @@ public sealed class ThemeService
     public bool IsDarkMode { get; private set; }
 
     /// <summary>
-    /// Un ContentDialog no es descendiente visual de RootGrid (se muestra en un popup
-    /// aparte sobre el mismo XamlRoot), así que no hereda el RequestedTheme que se le
-    /// aplica ahí — cada diálogo debe fijarlo a mano con este valor al crearse.
+    /// Un ContentDialog no cuelga visualmente de RootGrid (sale en un popup aparte sobre
+    /// el mismo XamlRoot), así que no hereda el RequestedTheme que le pusimos ahí — cada
+    /// diálogo tiene que fijarlo a mano con este valor cuando se crea.
     /// </summary>
     public ElementTheme CurrentElementTheme => IsDarkMode ? ElementTheme.Dark : ElementTheme.Light;
 

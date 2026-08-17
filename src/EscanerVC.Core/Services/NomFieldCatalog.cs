@@ -3,9 +3,8 @@ using System.Text.RegularExpressions;
 namespace EscanerVC.Core.Services;
 
 /// <summary>
-/// Mapea la norma NOM de un item a los campos requeridos para capturar sus datos
-/// faltantes. Port 1:1 de obtener_campos_por_nom() en Escaner_1_0_1a.py — mismas
-/// normas, mismos campos y mismos placeholders de ejemplo.
+/// Dice qué campos hay que pedir según la norma NOM del item. Calcado de
+/// obtener_campos_por_nom() en Escaner_1_0_1a.py, mismas normas y mismos placeholders.
 /// </summary>
 public static class NomFieldCatalog
 {

@@ -8,9 +8,9 @@ namespace EscanerVC_App;
 
 /// <summary>
 /// Ventana única de la app: un Frame raíz que navega entre LoginPage y ShellPage (la
-/// pantalla principal con NavigationView). Equivalente funcional a LoginApp/BuscadorApp
-/// abriendo ventanas separadas en la app Python original, pero con navegación de Frame
-/// en una sola ventana, más idiomático en WinUI3.
+/// pantalla principal con NavigationView). Hace lo mismo que LoginApp/BuscadorApp
+/// abriendo ventanas separadas en la app Python original, pero acá es una sola ventana
+/// con navegación de Frame, que es lo normal en WinUI3.
 /// </summary>
 public sealed partial class MainWindow : Window
 {
@@ -24,8 +24,8 @@ public sealed partial class MainWindow : Window
         AppWindow.SetIcon("Assets/AppIcon.ico");
         AppWindow.Resize(new SizeInt32(1150, 780));
 
-        // Aplica el tema claro/oscuro guardado (incluye colorear a mano los botones de
-        // minimizar/maximizar/cerrar: ver ThemeService, esos no siguen el tema de XAML).
+        // Aplica el tema guardado (esto incluye pintar a mano los botones de minimizar/
+        // maximizar/cerrar: ver ThemeService, esos no siguen el tema de XAML).
         App.Services.GetRequiredService<ThemeService>().AttachWindow(this, RootGrid);
 
         RootFrame.Navigate(typeof(LoginPage));

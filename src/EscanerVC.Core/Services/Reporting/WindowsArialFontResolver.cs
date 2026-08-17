@@ -3,10 +3,10 @@ using PdfSharp.Fonts;
 namespace EscanerVC.Core.Services.Reporting;
 
 /// <summary>
-/// PDFsharp 6+ no trae fuentes embebidas (a diferencia de reportlab, que resuelve
-/// "Helvetica" internamente); hay que registrar un IFontResolver explícito. Como la app
-/// es exclusiva de Windows, se usa Arial del sistema (métricamente compatible con
-/// Helvetica) en vez de embeber una fuente propia.
+/// PDFsharp 6+ ya no trae fuentes embebidas (reportlab sí resolvía "Helvetica" solo),
+/// así que hay que registrar un IFontResolver a mano. Como la app es solo para Windows,
+/// usamos el Arial del sistema (compatible en métricas con Helvetica) en vez de embeber
+/// una fuente propia.
 /// </summary>
 public sealed class WindowsArialFontResolver : IFontResolver
 {

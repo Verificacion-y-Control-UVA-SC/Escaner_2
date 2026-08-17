@@ -7,7 +7,7 @@ using Microsoft.UI.Xaml.Controls;
 namespace EscanerVC_App.Views.Dialogs;
 
 /// <summary>
-/// Checklist de items faltantes para elegir cuáles capturar. Port de
+/// Checklist de items faltantes para elegir cuáles capturar. Equivale a
 /// mostrar_selector_items_individual en Escaner_1_0_1a.py.
 /// </summary>
 public sealed partial class MissingItemsSelectorDialog : ContentDialog

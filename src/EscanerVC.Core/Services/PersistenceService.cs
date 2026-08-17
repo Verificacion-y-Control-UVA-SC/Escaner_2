@@ -9,9 +9,9 @@ namespace EscanerVC.Core.Services;
 /// <summary>
 /// Resuelve la carpeta de datos de la app y lee/escribe los JSON persistentes
 /// (config.json, indice.json, segundo_indice.json, accesos_local.json).
-/// Port de persistence.py: misma ubicación (Documentos/OneDrive con fallback) y mismo
-/// formato de archivo, para que los datos de instalaciones existentes de la app Python
-/// sigan funcionando sin migración manual.
+/// Calcado de persistence.py: misma ubicación (Documentos/OneDrive con fallback) y mismo
+/// formato de archivo, para que las instalaciones existentes de la app Python sigan
+/// funcionando sin que nadie tenga que migrar nada a mano.
 /// </summary>
 public sealed class PersistenceService
 {
@@ -57,8 +57,8 @@ public sealed class PersistenceService
 
     /// <summary>
     /// Crea una instancia apuntando a una carpeta de datos explícita, sin resolver
-    /// Documentos/OneDrive ni migrar cachés legacy. Pensado para pruebas y para
-    /// escenarios donde el llamador ya conoce la carpeta correcta.
+    /// Documentos/OneDrive ni migrar cachés legacy. Pensada para tests y para cuando el
+    /// llamador ya sabe cuál es la carpeta correcta.
     /// </summary>
     public static PersistenceService ForDirectory(string dataDir) => new(dataDir, true);
 
@@ -211,10 +211,10 @@ public sealed class PersistenceService
     }
 
     // ---- items_faltantes_permanentes.json ----
-    // Lista incremental de items detectados como faltantes durante el escaneo en vivo
-    // (distinta del "segundo índice" de BaseVerificationService, que se recalcula por
-    // completo en cada actualización de índice); esta es la que alimenta el reporte de
-    // exportación. Port de _obtener_items_faltantes/_detectar_y_guardar_items_faltantes/
+    // Lista incremental de items marcados como faltantes durante el escaneo en vivo. No es
+    // lo mismo que el "segundo índice" de BaseVerificationService (ese se recalcula entero
+    // en cada actualización de índice) — esta lista es la que alimenta el reporte de
+    // exportación. Viene de _obtener_items_faltantes/_detectar_y_guardar_items_faltantes/
     // _limpiar_items_faltantes en Escaner_1_0_1a.py.
 
     public List<string> LoadItemsFaltantesPermanentes() =>

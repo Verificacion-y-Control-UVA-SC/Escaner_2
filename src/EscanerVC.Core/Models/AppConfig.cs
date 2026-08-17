@@ -5,9 +5,9 @@ using EscanerVC.Core.Json;
 namespace EscanerVC.Core.Models;
 
 /// <summary>
-/// Espejo tipado de config.json. Los campos no reconocidos se preservan en
-/// <see cref="ExtensionData"/> para no perder datos al leer un config.json existente
-/// de una instalación en producción de la app Python original.
+/// Espejo tipado de config.json. Los campos que no reconocemos se guardan tal cual en
+/// <see cref="ExtensionData"/> para no perder nada al leer el config.json de una
+/// instalación que todavía viene de la app Python original.
 /// </summary>
 public sealed class AppConfig
 {

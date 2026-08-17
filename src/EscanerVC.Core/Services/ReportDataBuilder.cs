@@ -5,8 +5,8 @@ using EscanerVC.Core.Models;
 namespace EscanerVC.Core.Services;
 
 /// <summary>
-/// Arma un <see cref="ReportData"/> listo para generar el PDF/Excel de estadísticas.
-/// Port de _preparar_datos_reporte en Escaner_1_0_1a.py.
+/// Arma el <see cref="ReportData"/> que luego se usa para generar el PDF/Excel de
+/// estadísticas. Equivalente a _preparar_datos_reporte en Escaner_1_0_1a.py.
 /// </summary>
 public sealed class ReportDataBuilder
 {
@@ -40,8 +40,8 @@ public sealed class ReportDataBuilder
         data.TotalItemsEmbarque = ContarItemsUnicosArchivoActivo(archivoActivo, tipoArchivo);
         data.InicioEscaneo = config.PrimerEscaneo;
         data.FinEscaneo = config.UltimoEscaneo;
-        // ?? (no IsNullOrEmpty): si la clave existe en config.json aunque sea "", debe respetarse tal cual,
-        // igual que dict.get en Python solo cae al default cuando la clave no existe.
+        // uso ?? y no IsNullOrEmpty a propósito: si la clave ya existe en config.json aunque sea "",
+        // hay que respetarla tal cual. Igual que dict.get en Python, que solo cae al default si falta la clave.
         data.NombreTecnico = config.NombreTecnico ?? config.Usuario ?? "Ejecutivo Técnico desconocido";
         data.NombreReporte = ResolverNombreReporte(config);
 

@@ -7,9 +7,9 @@ using EscanerVC_App.Services;
 namespace EscanerVC_App.ViewModels;
 
 /// <summary>
-/// ViewModel de la pestaña Configuración: gestión de archivos (CLP/SHU/Reporte/Base) y
-/// actualización del índice de búsqueda. Port funcional de _configurar_configuracion y
-/// los métodos cargar_archivo_*/limpiar_archivo_*/actualizar_indice en Escaner_1_0_1a.py.
+/// ViewModel de la pestaña Configuración: maneja archivos (CLP/SHU/Reporte/Base) y la
+/// actualización del índice de búsqueda. Equivale a _configurar_configuracion y a
+/// cargar_archivo_*/limpiar_archivo_*/actualizar_indice en Escaner_1_0_1a.py.
 /// </summary>
 public partial class ConfiguracionViewModel : ObservableObject
 {

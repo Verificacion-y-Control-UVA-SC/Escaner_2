@@ -1,8 +1,8 @@
 namespace EscanerVC.Core.Models;
 
 /// <summary>
-/// Datos ya preparados para generar un reporte (PDF y/o Excel). Port 1:1 de la
-/// dataclass ReportData en report_generator.py.
+/// Datos ya listos para generar un reporte (PDF y/o Excel). Calca la dataclass
+/// ReportData de report_generator.py.
 /// </summary>
 public sealed class ReportData
 {

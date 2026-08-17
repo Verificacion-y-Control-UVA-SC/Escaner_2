@@ -11,17 +11,17 @@ namespace EscanerVC_App;
 
 /// <summary>
 /// Punto de composición de la app: registra los servicios de EscanerVC.Core y los
-/// ViewModel en un contenedor de DI simple (ServiceCollection directo, sin el
-/// Microsoft.Extensions.Hosting completo — esta es una app de escritorio, no necesita el
-/// ciclo de vida de un host genérico).
+/// ViewModel en un contenedor de DI simple (ServiceCollection directo, sin todo
+/// Microsoft.Extensions.Hosting — es una app de escritorio, no necesita el ciclo de vida
+/// de un host genérico).
 /// </summary>
 public partial class App : Application
 {
     // Login vía Supabase (ver db/schema.sql): la tabla de técnicos tiene Row Level
-    // Security sin políticas, así que esta llave "publishable" solo puede invocar
-    // verificar_credenciales(usuario, password) — no puede leer la tabla directo ni
-    // tocar nada más. Es justamente para esto que Supabase la diseñó como pública/
-    // embebible en clientes, a diferencia de una contraseña de base de datos.
+    // Security sin políticas, así que esta llave "publishable" solo sirve para invocar
+    // verificar_credenciales(usuario, password) — no puede leer la tabla ni tocar nada
+    // más. Para eso Supabase la diseñó pública/embebible en el cliente, a diferencia de
+    // una contraseña de base de datos de verdad.
     private const string SupabaseUrl = "https://pdjsntxdvgvtcughilat.supabase.co";
     private const string SupabasePublishableKey = "sb_publishable_2dc36kJSqzfHQ8gBczSfIQ_E1eECupu";
 
@@ -59,10 +59,10 @@ public partial class App : Application
     }
 
     /// <summary>
-    /// Port de la auto-carga de la base de datos general en actualizar_etiquetas_configuracion:
-    /// el original la carga desde la ruta guardada en config.json en cuanto arranca la app
-    /// (si el archivo existe y todavía no está cargada), no solo cuando el usuario la
-    /// selecciona a mano en Configuración.
+    /// Calca la auto-carga de la base de datos general que hacía
+    /// actualizar_etiquetas_configuracion: el original la carga desde la ruta guardada en
+    /// config.json apenas arranca la app (si el archivo existe y todavía no está
+    /// cargada), no solo cuando el usuario la elige a mano en Configuración.
     /// </summary>
     private static BaseVerificationService CrearBaseVerificationService(IServiceProvider sp)
     {

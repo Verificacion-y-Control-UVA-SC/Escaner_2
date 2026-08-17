@@ -4,9 +4,9 @@ using System.Text.Json.Serialization;
 namespace EscanerVC.Core.Json;
 
 /// <summary>
-/// "total_escaneos" en config.json fue escrito unas veces como número JSON y otras
-/// como str(int) por la app Python original. Acepta ambas formas al leer; siempre
-/// escribe un número JSON hacia adelante.
+/// "total_escaneos" quedó guardado unas veces como número y otras como string en
+/// config.json (cosas de la app Python vieja). Aceptamos las dos al leer; al escribir
+/// siempre es número.
 /// </summary>
 public sealed class FlexibleIntJsonConverter : JsonConverter<int>
 {

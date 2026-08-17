@@ -3,9 +3,9 @@ using EscanerVC.Core.Models;
 namespace EscanerVC.Core.Services.Auth;
 
 /// <summary>
-/// Registro local de accesos (accesos_local.json) y conteo de fallos consecutivos. Port
-/// de _obtener_fallos_consecutivos_local / _log_access / _guardar_acceso_local en
-/// login.py. Sirve como respaldo cuando no hay conexión y como bitácora local siempre.
+/// Registro local de accesos (accesos_local.json) y conteo de fallos consecutivos.
+/// Equivale a _obtener_fallos_consecutivos_local / _log_access / _guardar_acceso_local
+/// en login.py. Sirve de respaldo cuando no hay conexión, y de bitácora local siempre.
 /// </summary>
 public sealed class LocalAccessLogService
 {
@@ -19,10 +19,9 @@ public sealed class LocalAccessLogService
     }
 
     /// <summary>
-    /// Cuenta los fallos consecutivos más recientes del usuario dado, mirando los
-    /// últimos <see cref="VentanaUltimosAccesos"/> accesos (de cualquier usuario) en
-    /// orden inverso, y deteniéndose en el primer "OK" (o cualquier resultado que no sea
-    /// "FAIL") de ese usuario.
+    /// Cuenta los fallos consecutivos más recientes de un usuario: recorre los últimos
+    /// <see cref="VentanaUltimosAccesos"/> accesos (de cualquiera) al revés y se detiene
+    /// en el primer "OK" de ese usuario (o cualquier resultado que no sea "FAIL").
     /// </summary>
     public int ContarFallosConsecutivos(string username)
     {

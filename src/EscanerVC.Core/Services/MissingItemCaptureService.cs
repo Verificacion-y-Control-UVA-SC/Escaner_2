@@ -5,10 +5,10 @@ using ClosedXML.Excel;
 namespace EscanerVC.Core.Services;
 
 /// <summary>
-/// Construye el registro completo de un item capturado manualmente (formulario dinámico
-/// por NOM) y lo guarda tanto en la base de datos general como en la hoja
-/// "BaseDeEtiquetado" del archivo de Tipos de Proceso. Port funcional de
-/// guardar_datos_capturados/guardar_en_tipos_proceso en Escaner_1_0_1a.py.
+/// Arma el registro completo de un item capturado a mano (el formulario dinámico según
+/// la NOM) y lo guarda en la base de datos general y en la hoja "BaseDeEtiquetado" del
+/// archivo de Tipos de Proceso. Equivale a guardar_datos_capturados/guardar_en_tipos_proceso
+/// en Escaner_1_0_1a.py.
 /// </summary>
 public sealed class MissingItemCaptureService
 {
@@ -24,9 +24,9 @@ public sealed class MissingItemCaptureService
         "LOGO NOM", "CONTENIDO 2", "LISTA", "PAIS DE PROCEDENCIA", "NO DE INVENTARIO DE MEDICIÓN",
     };
 
-    // Campos que sí se actualizan cuando el item ya existe en BaseDeEtiquetado (mismo
-    // subconjunto que el original — NORMA, CONTENIDO 2, LOGO NOM, etc. deliberadamente no
-    // se tocan en una recaptura, igual que en Python).
+    // Campos que se actualizan si el item ya existe en BaseDeEtiquetado. Mismo subconjunto
+    // que el original: NORMA, CONTENIDO 2, LOGO NOM, etc. no se tocan al recapturar, igual
+    // que en Python.
     private static readonly string[] CamposActualizables =
     {
         "MARCA", "CUIDADO", "CARACTERISTICAS", "MEDIDAS", "CONTENIDO", "DENOMINACION",
@@ -35,15 +35,15 @@ public sealed class MissingItemCaptureService
     };
 
     /// <summary>
-    /// Arma el registro completo para la base de datos general. Port de la construcción
-    /// de item_completo dentro de guardar_datos_capturados.
+    /// Arma el registro completo para la base de datos general. Es el mismo armado de
+    /// item_completo que hace guardar_datos_capturados.
     ///
-    /// Nota de fidelidad: en el diccionario original, la clave "CONTENIDO" aparece dos
-    /// veces en el literal (una con el valor capturado, otra más abajo con None) — en
-    /// Python la segunda asignación gana, así que CONTENIDO siempre termina en null en la
-    /// base de datos general sin importar lo que el usuario haya escrito ahí. Es casi con
-    /// certeza un bug del original (copy-paste), pero el pedido fue portar comportamiento
-    /// 1:1, así que se preserva aquí explícitamente en vez de "arreglarlo" en silencio.
+    /// Dato curioso: en el diccionario original la clave "CONTENIDO" aparece dos veces
+    /// (una con el valor capturado, otra más abajo con None), y en Python gana la última
+    /// asignación — o sea que CONTENIDO siempre termina en null en la base general, no
+    /// importa lo que haya escrito el usuario. Huele a bug de copy-paste, pero como el
+    /// pedido fue portar el comportamiento tal cual, se deja así a propósito en vez de
+    /// arreglarlo por atrás.
     /// </summary>
     public JsonObject ConstruirItemCompleto(
         string item, IReadOnlyDictionary<string, string> camposCapturados, string nomItem, string descripcionItem)
@@ -66,7 +66,7 @@ public sealed class MissingItemCaptureService
             ["CUIDADO"] = Campo("CUIDADO"),
             ["CARACTERISTICAS"] = Campo("CARACTERISTICAS"),
             ["MEDIDAS"] = Campo("MEDIDAS"),
-            ["CONTENIDO"] = null, // ver nota: pisado por el original, se preserva el bug
+            ["CONTENIDO"] = null, // null a propósito, ver nota arriba (bug heredado del original)
             ["MAGNITUD"] = null,
             ["DENOMINACION"] = Campo("DENOMINACION"),
             ["LEYENDAS"] = Campo("LEYENDAS"),
@@ -92,8 +92,8 @@ public sealed class MissingItemCaptureService
 
     /// <summary>
     /// Inserta o actualiza el item en la hoja "BaseDeEtiquetado" del archivo de Tipos de
-    /// Proceso, preservando las demás hojas del libro (a diferencia del editor de items,
-    /// esta operación en el original SÍ reescribe todas las hojas correctamente).
+    /// Proceso sin tocar las demás hojas del libro. A diferencia del editor de items,
+    /// esta parte del original sí reescribía todas las hojas bien.
     /// </summary>
     public void GuardarEnBaseDeEtiquetado(
         string reportePath, string item, IReadOnlyDictionary<string, string> camposCapturados, string nomItem, string descripcionItem)
@@ -181,11 +181,11 @@ public sealed class MissingItemCaptureService
     }
 
     /// <summary>
-    /// Orden simplificado y estable por NORMA y luego EAN, ambos como texto. El original
-    /// hace un sort_values(['NORMA','EAN']) de pandas sobre una columna EAN de tipo mixto
-    /// (según cómo Excel/pandas la haya escrito antes); replicar ese orden mixto exacto no
-    /// es relevante — esta hoja es un registro auxiliar de lectura humana, no se usa para
-    /// ninguna búsqueda posterior en la app.
+    /// Orden simple y estable por NORMA y luego EAN, los dos como texto. El original hace
+    /// un sort_values(['NORMA','EAN']) de pandas sobre una columna EAN de tipo mixto
+    /// (según cómo la haya dejado Excel/pandas antes) — no vale la pena replicar ese orden
+    /// exacto, esta hoja es solo un registro para que la lea un humano, no se usa para
+    /// buscar nada después en la app.
     /// </summary>
     private static void OrdenarPorNormaYEan(IXLWorksheet ws, int columnaEan)
     {

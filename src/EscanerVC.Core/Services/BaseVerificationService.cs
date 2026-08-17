@@ -15,15 +15,14 @@ public sealed record BaseVerificationStats(
 
 /// <summary>
 /// Verifica items escaneados contra la "base de datos general" (un JSON con una lista
-/// de objetos, cada uno con una clave EAN) y gestiona el "segundo índice": el conjunto
-/// de items detectados como faltantes en esa base. Port de base_verification.py.
+/// de objetos, cada uno con clave EAN) y lleva el "segundo índice": los items que salen
+/// como faltantes en esa base. Port de base_verification.py.
 ///
-/// A diferencia del original, esta clase no lee/escribe segundo_indice.json por su
-/// cuenta: ese archivo vive en la carpeta de datos de la app (igual que config.json e
-/// indice.json), así que su persistencia es responsabilidad de <see cref="PersistenceService"/>;
-/// aquí solo se expone el conjunto en memoria y la lógica para recalcularlo. La base de
-/// datos general en cambio sí es una ruta arbitraria elegida por el usuario (como en el
-/// original), por lo que su lectura/escritura se mantiene aquí.
+/// Ojo: esta clase no lee ni escribe segundo_indice.json por su cuenta — ese archivo
+/// vive junto a config.json e indice.json, así que guardarlo es trabajo de
+/// <see cref="PersistenceService"/>. Aquí solo se expone el set en memoria y el cálculo.
+/// La base de datos general sí es una ruta que elige el usuario a mano (como en el
+/// original), así que su lectura/escritura se quedó aquí.
 /// </summary>
 public sealed class BaseVerificationService
 {
@@ -90,12 +89,13 @@ public sealed class BaseVerificationService
     public bool VerificarCodigoInmediato(string codigo) => EanIndex.ContainsKey(codigo);
 
     /// <summary>
-    /// Agrega un registro ya armado externamente (ej. por <see cref="MissingItemCaptureService.ConstruirItemCompleto"/>,
-    /// con datos capturados a mano) a la base en memoria. Port de las líneas de
-    /// guardar_datos_capturados que hacen base_data.append(...)/ean_index[...]=...; a
-    /// diferencia de <see cref="ProcesarCodigoFaltante"/> (que crea su propio stub), aquí
-    /// el llamador ya construyó el registro completo. Igual que el original, no toca
-    /// <see cref="SegundoIndice"/> — ese solo se recalcula en una actualización de índice.
+    /// Mete a la base en memoria un registro que ya viene armado desde afuera (por
+    /// ejemplo, <see cref="MissingItemCaptureService.ConstruirItemCompleto"/> con datos
+    /// capturados a mano). Equivale a las líneas de guardar_datos_capturados que hacen
+    /// base_data.append(...)/ean_index[...]=.... A diferencia de
+    /// <see cref="ProcesarCodigoFaltante"/> (que arma su propio stub), aquí el llamador ya
+    /// trae el registro completo. Como en el original, no toca <see cref="SegundoIndice"/>;
+    /// eso se recalcula aparte.
     /// </summary>
     public void AgregarItemCompleto(JsonObject item)
     {
@@ -192,8 +192,8 @@ public sealed class BaseVerificationService
     }
 
     /// <summary>
-    /// Recalcula el segundo índice: los items (crudos, tal como vienen del CLP/SHU vía
-    /// <see cref="ExcelIndexService.ExtraerItemsCrudos"/>) que no están en la base
+    /// Recalcula el segundo índice: items crudos del CLP/SHU (vía
+    /// <see cref="ExcelIndexService.ExtraerItemsCrudos"/>) que no aparecen en la base
     /// general. Port de _crear_segundo_indice/_obtener_items_clp_shu.
     /// </summary>
     public void RecalcularSegundoIndice(IEnumerable<string> itemsClpShu) =>

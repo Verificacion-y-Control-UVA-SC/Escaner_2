@@ -4,9 +4,9 @@ using WinRT.Interop;
 namespace EscanerVC_App.Helpers;
 
 /// <summary>
-/// Los selectores de archivo de WinRT necesitan el HWND de la ventana propietaria en una
-/// app de escritorio (a diferencia de UWP). Centraliza esa plomería para no repetirla en
-/// cada página.
+/// Los selectores de archivo de WinRT piden el HWND de la ventana dueña cuando estás en
+/// una app de escritorio (en UWP no hace falta). Esto centraliza esa plomería para no
+/// repetirla en cada página.
 /// </summary>
 public static class PickerHelper
 {

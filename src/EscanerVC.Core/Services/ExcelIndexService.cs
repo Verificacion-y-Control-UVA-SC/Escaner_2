@@ -16,14 +16,14 @@ public sealed record ExcelIndexResult(
 
 /// <summary>
 /// Lee los archivos Excel de códigos (CLP/SHU, .xls o .xlsx) y el reporte de Tipos de
-/// Proceso para construir el índice de búsqueda. Port de la lógica central de
+/// Proceso para construir el índice de búsqueda. Es el port de la lógica central de
 /// actualizar_indice() en Escaner_1_0_1a.py — mismas columnas hardcodeadas, misma
-/// limpieza de items y mismas reglas de resolución de resultado/detalles/norma, para
-/// producir un indice.json idéntico al de la app original dado el mismo archivo fuente.
+/// limpieza de items y mismas reglas para resolver resultado/detalles/norma, de forma
+/// que el indice.json salga idéntico al de la app original con el mismo archivo fuente.
 ///
-/// Usa ExcelDataReader (MIT, sin cuotas) en vez de NPOI: NPOI 2.8+ exige una cuota de
-/// mantenimiento mensual a cualquier organización con ingresos, el mismo tipo de riesgo
-/// de licenciamiento que se evitó al elegir PDFsharp sobre QuestPDF para los reportes.
+/// Usamos ExcelDataReader (MIT, sin cuotas) en vez de NPOI: NPOI 2.8+ cobra una cuota
+/// mensual de mantenimiento a cualquier organización con ingresos, el mismo tipo de lío
+/// de licencias que ya evitamos usando PDFsharp en vez de QuestPDF para los reportes.
 /// </summary>
 public sealed class ExcelIndexService
 {
@@ -41,9 +41,9 @@ public sealed class ExcelIndexService
     }
 
     /// <summary>
-    /// Los .xls legacy (BIFF) usan páginas de código (ej. Windows-1252) para texto no
-    /// ASCII; .NET no las registra por defecto fuera de netfx. Necesario para leer
-    /// correctamente archivos .xls reales como los de "Archivos de prueba".
+    /// Los .xls legacy (BIFF) usan páginas de código (tipo Windows-1252) para el texto
+    /// que no es ASCII, y .NET no las trae registradas por defecto fuera de netfx. Sin
+    /// esto no se pueden leer bien los .xls reales como los de "Archivos de prueba".
     /// </summary>
     private static void RegistrarCodePagesLegacy()
     {
@@ -69,7 +69,7 @@ public sealed class ExcelIndexService
         var itemsProcesados = 0;
         var itemsConDatos = 0;
 
-        // Fila 0 = encabezado (igual que pandas.read_excel con header=0 por defecto); los datos inician en la fila 1.
+        // Fila 0 es el encabezado (como pandas.read_excel con header=0 por defecto); los datos arrancan en la fila 1.
         for (var r = 1; r < tablaCodigos.Rows.Count; r++)
         {
             var fila = tablaCodigos.Rows[r];
@@ -117,7 +117,7 @@ public sealed class ExcelIndexService
             datosIndice.Add((clave, codigoLimpio, itemCode, resultadoFinal, detallesTexto, nomVal));
         }
 
-        // Última entrada gana en caso de clave duplicada (misma semántica que asignar a un dict en Python).
+        // Con clave duplicada gana la última entrada, igual que asignar dos veces la misma key en un dict de Python.
         var indice = new Dictionary<string, IndiceEntry>();
         foreach (var registro in datosIndice)
         {
@@ -136,10 +136,10 @@ public sealed class ExcelIndexService
     }
 
     /// <summary>
-    /// Extrae los items "crudos" (sin limpiar dígitos/ceros) de la columna de item del
-    /// archivo CLP/SHU activo. Port de _obtener_items_clp_shu en base_verification.py,
-    /// usado para comparar contra la base de datos general (que también guarda el item
-    /// en su forma original, no la forma limpia usada por el índice de búsqueda).
+    /// Saca los items "crudos" (sin limpiar dígitos ni ceros) de la columna item del
+    /// CLP/SHU activo. Port de _obtener_items_clp_shu en base_verification.py: se usa
+    /// para comparar contra la base de datos general, que también guarda el item en su
+    /// forma original y no en la forma limpia que usa el índice de búsqueda.
     /// </summary>
     public List<string> ExtraerItemsCrudos(string archivoPath, TipoArchivo tipoArchivo)
     {
@@ -165,10 +165,10 @@ public sealed class ExcelIndexService
 
     /// <summary>
     /// Extrae item crudo + cantidad de cada fila de CLP/SHU, una entrada por fila (sin
-    /// deduplicar ni filtrar filas con item vacío). Port de la extracción de item_val/
-    /// cantidad dentro de _preparar_datos_reporte en Escaner_1_0_1a.py: una celda de
-    /// cantidad vacía cuenta como 0; una celda con texto que no se puede convertir a
-    /// número cuenta como 1 (dos casos distintos, ambos presentes en el original).
+    /// deduplicar ni filtrar filas con item vacío). Viene de cómo _preparar_datos_reporte
+    /// en Escaner_1_0_1a.py sacaba item_val/cantidad: celda de cantidad vacía cuenta como
+    /// 0, y celda con texto que no convierte a número cuenta como 1 — sí, son dos casos
+    /// distintos, los dos están en el original.
     /// </summary>
     public List<ItemCantidadCruda> ExtraerItemsConCantidad(string archivoPath, TipoArchivo tipoArchivo)
     {
@@ -202,12 +202,11 @@ public sealed class ExcelIndexService
     }
 
     /// <summary>
-    /// Item crudo -> tipo de proceso, tomando la ÚLTIMA fila que lo menciona (si el mismo
-    /// item aparece varias veces, gana la última). Port literal de la construcción de
-    /// item_tipo_map dentro de _preparar_datos_reporte: a diferencia de
-    /// <see cref="ObtenerPrimeraFilaReportePorItem"/> (usada para el detalle por item del
-    /// reporte Excel, que se queda con la PRIMERA coincidencia), esta usa la última. Es
-    /// una inconsistencia real del código original, no un error de este port.
+    /// Item crudo -> tipo de proceso, quedándose con la ÚLTIMA fila que lo menciona (si el
+    /// item se repite, gana la última). Calca cómo se arma item_tipo_map en
+    /// _preparar_datos_reporte: a diferencia de <see cref="ObtenerPrimeraFilaReportePorItem"/>
+    /// (que usa la PRIMERA coincidencia, para el detalle del reporte Excel), acá gana la
+    /// última. Es una inconsistencia real del original, no algo que se coló al portarlo.
     /// </summary>
     public Dictionary<string, string> ObtenerUltimoTipoPorItem(string reportePath)
     {
@@ -231,23 +230,22 @@ public sealed class ExcelIndexService
 
     /// <summary>
     /// Item limpio -> fila completa del reporte (tipo de proceso, norma, criterio,
-    /// descripción), quedándose con la PRIMERA fila que lo menciona. Port consolidado de
-    /// tres búsquedas equivalentes del original que solo diferían en qué columnas
-    /// tomaban de la misma fila encontrada (siempre "primera coincidencia, break"):
-    /// la búsqueda de tipo_proceso/norma dentro de _obtener_datos_item_especifico
-    /// (report_generator.py), la de nom/descripcion dentro de
-    /// obtener_nom_y_descripcion_desde_tipos_proceso, y la de tipo/criterio dentro del
-    /// editor de items (abrir_editor_items) — las tres leían el mismo archivo por
-    /// separado cada vez que se necesitaban; aquí es un solo recorrido reutilizable.
+    /// descripción), quedándose con la PRIMERA fila que lo menciona. Junta en un solo
+    /// recorrido tres búsquedas del original que hacían básicamente lo mismo pero cada
+    /// una se quedaba con distintas columnas de la fila encontrada (siempre "primera
+    /// coincidencia, break"): la de tipo_proceso/norma en _obtener_datos_item_especifico
+    /// (report_generator.py), la de nom/descripcion en
+    /// obtener_nom_y_descripcion_desde_tipos_proceso, y la de tipo/criterio en el editor
+    /// de items (abrir_editor_items). Las tres releían el mismo archivo cada vez que
+    /// hacía falta; aquí es un solo recorrido que se reutiliza.
     ///
-    /// Clave por item LIMPIO (<see cref="LimpiarItem"/>), no crudo: los items que se
-    /// iteran al generar el reporte (<c>data.ItemsEscaneados</c>) vienen del índice de
-    /// búsqueda, que ya está limpio (dígitos, sin ceros a la izquierda) — igual que
-    /// <see cref="ConstruirReporteDict"/>. Buscar por texto crudo sin limpiar (bug real
-    /// heredado del original, donde _obtener_datos_item_especifico compara contra
-    /// pd.read_excel sin limpiar) hace que la búsqueda falle en cuanto el texto crudo de
-    /// la celda no sea idéntico a su forma limpia (ceros a la izquierda, notación
-    /// numérica, etc.), dejando Tipo de Proceso/Norma en blanco para casi todos los items.
+    /// La clave es el item LIMPIO (<see cref="LimpiarItem"/>), no el crudo: los items que
+    /// se recorren al generar el reporte (<c>data.ItemsEscaneados</c>) ya vienen limpios
+    /// del índice de búsqueda, igual que en <see cref="ConstruirReporteDict"/>. Buscar por
+    /// texto crudo era un bug real del original (_obtener_datos_item_especifico comparaba
+    /// contra pd.read_excel sin limpiar) que dejaba Tipo de Proceso/Norma en blanco para
+    /// casi todos los items en cuanto el texto crudo de la celda no coincidía exacto con
+    /// su forma limpia (ceros a la izquierda, notación numérica, etc.).
     /// </summary>
     public Dictionary<string, FilaReporte> ObtenerPrimeraFilaReportePorItem(string reportePath)
     {
@@ -279,15 +277,15 @@ public sealed class ExcelIndexService
 
     /// <summary>
     /// Item limpio -> (modelo, factura, cantidad), quedándose con la PRIMERA fila que lo
-    /// menciona. SHU no tiene columna de factura (siempre ""). Si la cantidad termina en
-    /// 0 (celda vacía, valor "0" explícito o texto no numérico) se fuerza a 1, igual que
-    /// el "if not cantidad: cantidad = 1" del final de _obtener_datos_item_especifico.
+    /// menciona. SHU no tiene columna de factura (siempre ""). Si la cantidad da 0 (celda
+    /// vacía, un "0" explícito o texto que no es número) se fuerza a 1, calcando el
+    /// "if not cantidad: cantidad = 1" al final de _obtener_datos_item_especifico.
     ///
-    /// Clave por item LIMPIO, no crudo — mismo motivo que <see cref="ObtenerPrimeraFilaReportePorItem"/>:
-    /// data.ItemsEscaneados ya viene limpio del índice de búsqueda, así que buscar por
-    /// texto crudo sin limpiar deja Model Code/Factura/Cantidad en blanco (o forzados al
-    /// valor por defecto) para cualquier item cuyo texto crudo en la celda no coincida
-    /// carácter por carácter con su forma limpia.
+    /// Clave por item LIMPIO, no crudo — mismo motivo que en
+    /// <see cref="ObtenerPrimeraFilaReportePorItem"/>: data.ItemsEscaneados ya viene
+    /// limpio del índice de búsqueda, así que buscar por texto crudo deja Model
+    /// Code/Factura/Cantidad en blanco (o en su valor por defecto) para cualquier item
+    /// cuyo texto crudo no coincida carácter por carácter con su forma limpia.
     /// </summary>
     public Dictionary<string, ItemReportDetails> ObtenerDetallesPorItem(string archivoPath, TipoArchivo tipoArchivo)
     {
@@ -367,7 +365,7 @@ public sealed class ExcelIndexService
         return dict;
     }
 
-    /// <summary>Port de limpiar_item(): deja solo dígitos y recorta ceros a la izquierda.</summary>
+    /// <summary>Calca limpiar_item(): deja solo dígitos y recorta ceros a la izquierda.</summary>
     internal static string LimpiarItem(string? valor)
     {
         if (string.IsNullOrEmpty(valor))
@@ -415,14 +413,13 @@ public sealed class ExcelIndexService
     }
 
     /// <summary>
-    /// Emula cómo pandas (con dtype=str) representa una celda numérica leída por openpyxl/xlrd.
-    /// Esas librerías devuelven un <c>int</c> de Python cuando el valor no tiene parte
-    /// fraccionaria (ej. la columna ITEM del reporte de Tipos de Proceso, que Excel guarda
-    /// como número), y ahí dtype=str produce "1285132", no "1285132.0"; solo para valores
-    /// genuinamente fraccionarios produce el sufijo decimal. ExcelDataReader, a diferencia
-    /// de openpyxl, siempre entrega los números como double sin distinguir si el valor
-    /// original era entero o flotante, así que esa distinción se recupera aquí a partir del
-    /// propio valor.
+    /// Imita cómo pandas (con dtype=str) muestra una celda numérica leída por openpyxl/xlrd:
+    /// esas librerías devuelven un <c>int</c> de Python cuando el valor no tiene parte
+    /// fraccionaria (por ejemplo la columna ITEM del reporte de Tipos de Proceso, que
+    /// Excel guarda como número), así que dtype=str da "1285132" y no "1285132.0" — el
+    /// sufijo decimal solo aparece si el valor de verdad tiene fracción. ExcelDataReader
+    /// en cambio siempre entrega doubles, sin distinguir si el original era entero o
+    /// flotante, así que esa distinción hay que recuperarla acá a partir del propio valor.
     /// </summary>
     private static string FormatearNumeroComoPandas(double value)
     {

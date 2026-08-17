@@ -26,8 +26,8 @@ public sealed partial class MainWindow : Window
         AppWindow.SetIcon("Assets/AppIcon.ico");
         AppWindow.Resize(new SizeInt32(1400, 800));
 
-        // Mismo ajuste que EscanerVC.App: los botones de minimizar/maximizar/cerrar los
-        // dibuja Windows según el tema del sistema, no el de la app (fija en claro).
+        // Mismo tema de EscanerVC.App: Windows pinta los botones de minimizar/maximizar/
+        // cerrar según el tema del sistema, no el de la app (que aquí está fija en claro).
         var titleBar = AppWindow.TitleBar;
         titleBar.ButtonBackgroundColor = Colors.Transparent;
         titleBar.ButtonInactiveBackgroundColor = Colors.Transparent;

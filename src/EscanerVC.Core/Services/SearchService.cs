@@ -3,18 +3,15 @@ using EscanerVC.Core.Models;
 namespace EscanerVC.Core.Services;
 
 /// <summary>
-/// Busca códigos escaneados dentro del índice cargado, replicando las 3 estrategias en
-/// cascada de buscar_codigo() en Escaner_1_0_1a.py (exacta -> parcial -> últimos 8
-/// dígitos), pero precalculando estructuras auxiliares al construirse en vez de recorrer
-/// todo el índice en cada búsqueda:
-///   - Estrategia 1 (exacta) y 3 (sufijo de 8 dígitos) pasan de O(n) por búsqueda a O(1).
-///   - Estrategia 2 (subcadena arbitraria en cualquier posición) no es reducible a O(1)
-///     con una estructura de hash simple; aquí se itera solo sobre los códigos ÚNICOS
-///     en vez de sobre todas las claves del índice, lo que igual reduce el costo cuando
-///     varios items comparten código de barras.
-/// A diferencia del original, no se mantiene una caché de resultados por código: con
-/// las estrategias 1 y 3 ya en O(1) esa caché (que en el original solo cubría la
-/// estrategia 3, de forma inconsistente) dejó de aportar valor real.
+/// Busca códigos en el índice replicando las 3 estrategias en cascada de buscar_codigo()
+/// en Escaner_1_0_1a.py: exacta, luego parcial, luego últimos 8 dígitos como último
+/// recurso. La diferencia es que aquí precalculamos un par de diccionarios al construir
+/// el servicio en vez de recorrer todo el índice en cada búsqueda, así que las
+/// estrategias 1 y 3 quedan en O(1). La 2 (subcadena en cualquier posición) no se puede
+/// volver O(1) con un hash normal, pero al menos iteramos solo sobre los códigos únicos
+/// y no sobre cada clave del índice.
+/// Quitamos la caché de resultados por código que tenía el original (y que igual solo
+/// cubría la estrategia 3, medio a medias): ya no aporta nada con 1 y 3 en O(1).
 /// </summary>
 public sealed class SearchService
 {

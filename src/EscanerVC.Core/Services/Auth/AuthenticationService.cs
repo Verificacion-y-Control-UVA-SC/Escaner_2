@@ -2,8 +2,8 @@ namespace EscanerVC.Core.Services.Auth;
 
 /// <summary>
 /// Orquesta un intento de login: valida credenciales, registra el acceso localmente
-/// (fallos consecutivos incluidos) y, si es exitoso, guarda usuario/técnico en
-/// config.json. Port funcional de login() en login.py, sin la parte de UI.
+/// (con fallos consecutivos y todo) y, si sale bien, guarda usuario/técnico en
+/// config.json. Es login() de login.py sin la parte de UI.
 /// </summary>
 public sealed class AuthenticationService
 {

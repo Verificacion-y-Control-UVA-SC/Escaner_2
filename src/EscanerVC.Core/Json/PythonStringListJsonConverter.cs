@@ -5,10 +5,10 @@ using System.Text.RegularExpressions;
 namespace EscanerVC.Core.Json;
 
 /// <summary>
-/// La app Python original a veces guardaba "items_escaneados" como un array JSON real
-/// y a veces como str(list(...)) (ej. "['ITEM1', 'ITEM2']"), un texto con sintaxis de
-/// Python en vez de JSON. Este conversor lee ambas formas para no romper config.json de
-/// producción existentes; siempre escribe un array JSON real hacia adelante.
+/// La app Python vieja guardaba "items_escaneados" a veces como array JSON normal y a
+/// veces como str(list(...)) (tipo "['ITEM1', 'ITEM2']"). Este converter lee las dos
+/// formas para no romper los config.json que ya andan en producción; al guardar siempre
+/// deja un array JSON de verdad.
 /// </summary>
 public sealed class PythonStringListJsonConverter : JsonConverter<List<string>>
 {

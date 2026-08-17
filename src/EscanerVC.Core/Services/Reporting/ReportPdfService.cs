@@ -6,17 +6,17 @@ using PdfSharp.Pdf;
 namespace EscanerVC.Core.Services.Reporting;
 
 /// <summary>
-/// Genera el PDF de estadísticas de escaneo. Port funcional de
+/// Genera el PDF de estadísticas de escaneo. Equivale a
 /// PDFReportGenerator._create_base_pdf (report_generator.py): mismas secciones, mismos
-/// datos, misma lógica condicional (ej. la gráfica de etiquetado solo aparece si hay
-/// piezas). El layout en sí se rehizo con coordenadas "de arriba hacia abajo" nativas de
-/// PDFsharp en vez de traducir a mano la matemática de abajo-hacia-arriba de reportlab
-/// (los dos motores usan orígenes de página opuestos) — el pedido explícito fue
-/// portabilidad funcional, no visual idéntica.
+/// datos, misma lógica condicional (la gráfica de etiquetado solo sale si hay piezas,
+/// por ejemplo). El layout lo rehicimos con coordenadas "de arriba hacia abajo" nativas
+/// de PDFsharp en vez de traducir a mano la matemática de abajo-hacia-arriba de
+/// reportlab (los dos motores usan orígenes de página opuestos) — lo que se pidió fue
+/// portabilidad funcional, no que se viera pixel-idéntico.
 ///
-/// Se omite _apply_security_and_flatten (aplanado a imagen + cifrado con PyPDF2/PyMuPDF)
-/// porque en el original nunca se invoca: generate_report ya no la llama ("simplificado
-/// para evitar problemas de archivos temporales").
+/// Nos saltamos _apply_security_and_flatten (aplanado a imagen + cifrado con
+/// PyPDF2/PyMuPDF) porque el original ya ni la invoca: generate_report dejó de
+/// llamarla ("simplificado para evitar problemas de archivos temporales").
 /// </summary>
 public sealed class ReportPdfService
 {

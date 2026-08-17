@@ -4,17 +4,17 @@ namespace EscanerVC.Core.Services;
 
 /// <summary>
 /// Edita el archivo de Tipos de Proceso desde el editor de items (Tipo de Proceso y
-/// Criterio de los items del último escaneo). Port funcional de guardar_cambios_items en
+/// Criterio de los items del último escaneo). Equivale a guardar_cambios_items en
 /// Escaner_1_0_1a.py.
 ///
-/// Desviación deliberada del original: guardar_cambios_items ahí hace
-/// df_reporte.to_excel(reporte_path, index=False) sin especificar hoja, lo que en pandas
+/// Ojo, esto se aparta del original a propósito: ahí guardar_cambios_items hace
+/// df_reporte.to_excel(reporte_path, index=False) sin especificar hoja, y eso en pandas
 /// REESCRIBE TODO EL ARCHIVO con una sola hoja — si el libro tenía "ItemsActualizados"
-/// (de actualizar_indice) o "BaseDeEtiquetado" (de la captura de faltantes), esas hojas se
-/// pierden por completo al guardar una edición de tipo/criterio. Esto no parece
-/// intencional (nadie querría perder datos de captura NOM al cambiar un dropdown), así
-/// que aquí se abre el libro con ClosedXML y se edita solo la hoja principal in-place,
-/// preservando el resto. Si se prefiere replicar el original al pie de la letra, avisar.
+/// (de actualizar_indice) o "BaseDeEtiquetado" (de la captura de faltantes), esas hojas
+/// desaparecían al guardar una simple edición de tipo/criterio. No parece intencional
+/// (nadie querría perder datos de captura NOM por cambiar un dropdown), así que acá se
+/// abre el libro con ClosedXML y se edita solo la hoja principal in-place, dejando el
+/// resto intacto.
 /// </summary>
 public sealed class ReporteEditingService
 {

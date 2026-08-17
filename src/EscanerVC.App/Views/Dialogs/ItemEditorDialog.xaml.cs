@@ -7,19 +7,19 @@ using Windows.System;
 namespace EscanerVC_App.Views.Dialogs;
 
 /// <summary>
-/// Editor del Tipo de Proceso y Criterio de los items del último escaneo. Port de
+/// Editor del Tipo de Proceso y Criterio de los items del último escaneo. Equivale a
 /// abrir_editor_items/guardar_cambios_items en Escaner_1_0_1a.py.
 ///
-/// Simplificación deliberada de UI: el original alterna entre un OptionMenu y un Entry
-/// de texto libre para "Criterio" (con un valor sentinela "INGRESAR TEXTO" dentro de la
-/// misma lista); aquí cada fila tiene un botón de lista (MenuFlyout) siempre visible más
-/// un botón de lápiz que abre un Flyout con un TextBox para escribir un valor libre — el
-/// desplegable nunca se reemplaza/oculta, solo cambia el texto que muestra.
+/// La UI se simplificó a propósito: el original alterna entre un OptionMenu y un Entry
+/// de texto libre para "Criterio" (con un valor sentinela "INGRESAR TEXTO" metido en la
+/// misma lista). Acá cada fila tiene un botón de lista (MenuFlyout) siempre visible más
+/// un botón de lápiz que abre un Flyout con un TextBox para texto libre — el desplegable
+/// nunca se oculta ni se reemplaza, solo cambia lo que muestra.
 ///
 /// Los desplegables usan Button+MenuFlyout en vez de ComboBox porque ComboBox recorta su
-/// propio menú cuando queda dentro del ScrollViewer de esta lista (bug conocido de WinUI3:
-/// el popup calcula el espacio disponible contra el viewport del ScrollViewer padre en vez
-/// del área de la ventana). MenuFlyout no tiene ese problema.
+/// propio menú al quedar dentro del ScrollViewer de esta lista (bug conocido de WinUI3:
+/// el popup calcula el espacio contra el viewport del ScrollViewer padre y no contra la
+/// ventana). MenuFlyout no tiene ese problema.
 /// </summary>
 public sealed partial class ItemEditorDialog : ContentDialog
 {

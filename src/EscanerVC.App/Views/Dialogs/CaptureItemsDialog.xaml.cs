@@ -6,8 +6,8 @@ using Microsoft.UI.Xaml.Controls;
 namespace EscanerVC_App.Views.Dialogs;
 
 /// <summary>
-/// Formulario dinámico (campos según la NOM del item) con navegación entre los items
-/// seleccionados, preservando los datos ya escritos al cambiar de item. Port de
+/// Formulario dinámico (los campos cambian según la NOM del item) con navegación entre
+/// los items seleccionados; lo ya escrito se mantiene al cambiar de item. Equivale a
 /// mostrar_ventana_captura_datos/navegar_item/crear_formulario_item_preservado en
 /// Escaner_1_0_1a.py.
 /// </summary>
